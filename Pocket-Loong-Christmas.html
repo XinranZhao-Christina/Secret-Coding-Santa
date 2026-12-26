@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203d36">
+<title>Pocket Loong · Christmas Edition</title>
+<style>
+:root{--ink:#283d35;--cream:#fff6df;--paper:#f3e7ca;--green:#31594b;--muted:#68746a;--red:#ae4e46;--gold:#e5b86b;--line:#bba983}
+*{box-sizing:border-box}body{margin:0;background:#233d36;color:var(--ink);font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;min-height:100vh;display:grid;place-items:center;padding:24px;background-image:radial-gradient(circle at 25% 12%,#47675a 0,transparent 37%),radial-gradient(circle at 80% 80%,#182e2a 0,transparent 45%)}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #d7a442;outline-offset:3px}button:disabled{cursor:default;opacity:.5}button:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+.game{width:min(1030px,100%);background:var(--paper);border:4px solid #152b27;box-shadow:0 0 0 4px #a5a783,0 18px 0 #162d29,0 25px 52px #101f1d80;padding:22px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}header small{color:#825c43;letter-spacing:2px;font-size:10px;font-weight:bold}h1{margin:5px 0 0;font-size:clamp(22px,4vw,36px);letter-spacing:-2px;line-height:1.05}.seal{color:#fff2d7;background:var(--red);border:2px solid #7d3b37;box-shadow:3px 3px #c1a177;padding:8px 10px;text-align:center;font-size:10px;line-height:1.4;white-space:nowrap}.seal b{font-size:19px}
+.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(240px,1fr);gap:18px;align-items:start}.stage{background:#1f332f;padding:6px;border:3px solid #758775;box-shadow:3px 4px #c5b394;position:relative}.scene-bar{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;color:#f2e8ca;font-size:11px;letter-spacing:.5px}canvas{width:100%;height:auto;display:block;image-rendering:pixelated;aspect-ratio:5/3;background:#253f3b;touch-action:none}.message{background:#fbf1db;border:2px solid #c6b58e;padding:12px 13px;margin:12px 0 0;min-height:62px;font-size:12px;line-height:1.5;display:flex;align-items:center;gap:9px}.message:before{content:"✦";color:#b36b43;font-size:18px}.panel{background:#fff5dd;border:2px solid #c6b58e;padding:17px;min-height:0;box-shadow:3px 4px #c5b394}.panel h2{font-size:20px;letter-spacing:-.8px;margin:0 0 7px}.panel p{font-size:12px;line-height:1.65;margin:0 0 14px;color:#5b6c60}.eyebrow{font-size:10px;letter-spacing:1.6px;color:#986849;font-weight:bold;margin-bottom:10px}button{border:2px solid #233d36;background:#426a55;color:#fff6df;padding:10px 9px;box-shadow:2px 3px #a6a181;min-height:41px;font-weight:bold;font-size:12px}button.secondary{background:#f2e5c8;color:#334d40;border-color:#a69c7e}button.red{background:#ad5149;border-color:#783a35}button.active{background:#e7c481;color:#473f29;border-color:#92714b}.wide{width:100%}.steps{display:flex;gap:5px;margin:13px 0 16px}.steps i{flex:1;height:7px;background:#e4dbc3;border:1px solid #bcae8a}.steps i.on{background:#70966b;border-color:#517452}.label{font-size:10px;color:#64776a;font-weight:bold;letter-spacing:1px;display:block;margin:14px 0 7px}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.options button{font-size:11px;min-height:35px;padding:5px 3px}.name{width:100%;background:#fffaf0;color:#344a3d;border:2px solid #b9ab88;padding:9px;margin:0 0 12px;font-size:13px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meter{display:flex;align-items:center;gap:9px;margin:11px 0;font-size:11px}.meter span:first-child{min-width:54px}.meter .track{height:10px;background:#e7dcc2;border:1px solid #b8ac8d;flex:1}.meter .fill{height:100%;background:#7a9c67;transition:width .2s}.meter .fill.gold{background:#d2a45a}.meter .value{min-width:30px;text-align:right}.line{border-top:1px dashed #c7b58d;margin:15px 0}.tiny{font-size:10px;color:#6d786b;line-height:1.5}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;color:#6b6b53;font-size:10px;align-items:center}.foot button{border:0;background:none;color:#766952;box-shadow:none;min-height:26px;padding:4px;text-decoration:underline;font-size:10px}.hidden,[hidden]{display:none!important}.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:#172e2bd9}.letter{max-width:400px;width:100%;background:#fff3d8;border:4px solid #b97358;outline:3px solid #e9c18c;text-align:center;padding:30px;box-shadow:9px 9px #182e29}.letter h2{font-size:24px;color:#a44e43}.letter p{font-size:14px;line-height:1.8}.letter .signature{font-size:12px;color:#8c6246}.letter .star{font-size:30px;color:#c58d40}
+.collection-box{max-width:660px;width:100%;max-height:90vh;overflow:auto;background:#fff5dd;border:3px solid #b19570;box-shadow:5px 6px #182e29;padding:18px}.collection-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.collection-head h2{margin:0;font-size:22px;letter-spacing:-.8px}.collection-head button{min-height:32px;padding:5px 10px}.collection-box p{font-size:12px;line-height:1.5;color:#64776a}.collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}.skin-tile{display:grid;gap:5px;justify-items:center;min-height:106px;background:#e9dfc6;color:#3d5545;border-color:#bba983;padding:7px 4px;font-size:11px;box-shadow:2px 2px #c5b394}.skin-tile canvas{width:100%;max-width:100px;aspect-ratio:1; background:#e2d6b9;image-rendering:pixelated}.skin-tile.active{background:#e5bd74;border-color:#8b6847}.skin-tile:disabled{opacity:.65}.skin-tile small{font-size:9px;color:#716f5e}.collection-footer{display:flex;gap:8px;flex-wrap:wrap}.collection-footer button{flex:1}.progressline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5b6c60;margin:9px 0}.photo{max-width:600px;width:100%;background:#fff5dd;border:3px solid #b19570;padding:15px;text-align:center}.photo canvas{width:100%;background:#3c5b4c}.photo h2{margin:7px 0 12px;font-size:22px}.photo p{font-size:12px}.photo button{margin-top:10px}.version{color:#866e53}@media(max-width:480px){.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.collection-box{padding:12px}.overlay{padding:12px}.skin-tile{min-height:98px}}
+.bond{padding:11px;background:#e9dcb9;border:1px solid #bcae8a;margin:12px 0 9px}.bond-head{display:flex;justify-content:space-between;font-size:11px;gap:5px}.bond .track{height:7px;background:#d1c3a3;margin-top:6px}.bond .fill{height:100%;background:#b36a50}.wish{font-size:11px;line-height:1.5;padding:9px;border:1px dashed #b49a68;margin:8px 0;background:#fff5dd}.wish b{color:#9a5742}.diy-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:16px;margin-top:14px}.diy-preview{background:#e7d9b8;border:2px solid #bcae8a;padding:8px;align-self:start}.diy-preview canvas{width:100%;aspect-ratio:1;background:#d8c7a5}.diy-preview p{font-size:10px;margin:8px 0 0;text-align:center}.diy-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#4d6152;font-size:12px;margin:8px 0}.diy-controls select,.diy-controls input{font:inherit;max-width:60%;border:1px solid #9a957b;background:#fff8e7;color:#334d40;padding:6px}.diy-controls input[type=color]{width:59px;height:32px;padding:2px}.diy-controls select{width:136px}.diy-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.diy-buttons button{flex:1}.hunt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}.hunt-cell{aspect-ratio:1.55;min-height:44px;background:#3f655e;border-color:#294b45;color:#f5f2cb;font-size:24px;box-shadow:2px 2px #bcae8a}.hunt-cell.target{background:#e6bc73;color:#684c36;border-color:#a77d44}.hunt-cell:disabled{opacity:.75}.hunt-score{display:flex;justify-content:space-between;font-size:12px;border-bottom:1px dashed #bcae8a;padding:8px 0}.hunt-score b{font-size:16px}.hunt-instructions{min-height:35px}.no-punish{font-size:10px;line-height:1.4;color:#6e795f}@media(max-width:480px){.diy-grid{grid-template-columns:1fr;gap:5px}.diy-preview{width:min(100%,280px);justify-self:center}.diy-controls label{margin:5px 0}.diy-controls select{width:160px}}
+.photo{max-width:680px;padding:18px;background:#fef4db}.photo-print{padding:9px 9px 13px;background:#fff8e7;border:2px solid #c6af86;box-shadow:3px 4px #cfbb91}.photo-print canvas{border:2px solid #785d47;aspect-ratio:5/3}.photo-caption{margin:12px 0 2px;color:#5e493c;line-height:1.5;font-size:clamp(13px,3vw,18px);font-weight:bold}.photo p{font-size:clamp(12px,2.5vw,14px);line-height:1.6}.photo .photo-footer{display:flex;gap:8px}.photo-footer button{flex:1}.hunt-live-xp{padding:9px 10px;font-size:11px;background:#e9ddbf;border:1px solid #c4b28d;margin-top:10px;display:flex;justify-content:space-between;gap:8px}.hunt-live-xp b{color:#986044}.hunt-cell.target{background:#e8e1c9;color:#587971;border-color:#8a9e85;font-size:26px}.hunt-cell.golden{background:#efbd65;color:#805027;border-color:#b07532;box-shadow:0 0 0 2px #f7df9a,2px 3px #c0a46d}.hunt-result{border:2px solid #b69b6d;background:#fff5d8;padding:14px;margin:12px 0;box-shadow:3px 3px #d1ba90}.hunt-result h3{font-size:19px;line-height:1.2;margin:0 0 10px;color:#765541}.hunt-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hunt-result-grid div{padding:10px 8px;background:#ede2c8;border:1px solid #c9b38f;font-size:10px;color:#687563}.hunt-result-grid b{font-size:26px;color:#365648;display:block;margin-top:4px;line-height:1.1}.hunt-rewards{padding:10px 0 5px;display:grid;gap:6px;font-size:12px}.hunt-rewards div{display:flex;justify-content:space-between;gap:8px}.hunt-rewards b{color:#8e5c3f}.hunt-level{background:#e7d8b7;border:1px solid #bcae8a;padding:9px;margin-top:9px;font-size:11px}.hunt-level .track{height:7px;background:#cdbb92;margin:7px 0 4px}.hunt-level .fill{height:100%;background:#b56b52}.hunt-prize{font-size:12px;color:#8b5c3f;line-height:1.6;padding:8px;border:1px dashed #b68d56;margin-top:10px}.hunt-board[hidden]{display:none!important}.globe-badge{color:#875f3e;font-weight:bold}.collection-box{max-height:calc(100vh - 30px);overflow:auto}
+@media(max-width:740px){body{padding:13px;place-items:start center}.game{padding:13px}.layout{grid-template-columns:1fr;gap:12px}.panel{padding:14px}.seal{font-size:9px;padding:6px}.foot{margin-top:13px}.message{min-height:48px}.scene-bar{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.diy-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diy-compare small{display:block;text-align:center;margin:4px 0;font-size:10px;font-weight:bold;color:#536b58}.diy-compare canvas{width:100%}.diy-controls input[type=range]{width:100%;accent-color:#a7594d}.diy-controls label[hidden]{display:none!important}.skin-tile span{font-size:clamp(14px,3vw,19px)}
+.source-panel{margin:12px 0;border:1px solid #bcae8a;padding:10px;background:#eee3c8}.source-panel summary{cursor:pointer;font-weight:bold;color:#3a5a4b}.source-panel p{font-size:11px;line-height:1.5;margin:8px 0}.reference-links{display:flex;gap:6px;flex-wrap:wrap}.reference-links a{color:#365648;border:1px solid #bcae8a;padding:5px 8px;background:#fff3d6;font-size:12px}.source-panel label{display:block;font-size:12px;margin:8px 0 4px}.source-panel input,.source-panel select{width:100%;max-width:100%;font-size:12px}.source-panel button{margin-top:8px;width:100%}
+.diy-controls #anchorControls{grid-column:1/-1;border-top:1px dashed #bcae8a;padding-top:8px}.diy-controls #anchorControls[hidden]{display:none!important}.diy-controls #anchorControls label{margin-bottom:6px}
+.room-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.room-choices button{text-align:left;font-size:11px}.room-choices button.active{background:#e7c481}.room-choices button:disabled{opacity:.5}#roomPreview{border:2px solid #bcae8a}#roomCustom{border-top:1px dashed #bcae8a;padding:9px 0}#roomFile{max-width:100%;font-size:11px}#roomClear{margin-top:8px}
+</style>
+</head>
+<body>
+<main class="game">
+<header><div><small>❄ A LITTLE WINTER COMPANION</small><h1>Pocket Loong</h1></div><div class="seal"><b>★</b><br>CHRISTMAS<br>EDITION</div></header>
+<div class="layout">
+<section><div class="stage"><div class="scene-bar"><span id="sceneName">01 / THE GIFT</span><span>❄ DEC 25</span></div><canvas id="world" width="320" height="192" aria-label="Animated pixel-art Christmas room and little green dragon">Pixel-art Christmas room</canvas></div><div class="message" id="message" role="status" aria-live="polite">A tiny parcel has arrived, just for you.</div></section>
+<aside>
+<section class="panel" id="gift">
+<div class="eyebrow">A GIFT FOR YOU</div><h2>Special delivery!</h2><p>A little something has travelled through the snow. What could be inside?</p><button class="wide red" id="unwrap">Unwrap the gift ▸</button><div class="line"></div><div class="tiny">A tiny gift for someone who likes tiny things.<br>From your Secret Santa</div>
+</section>
+<section class="panel hidden" id="workshop">
+<div class="eyebrow">THE WORKSHOP</div><h2>Bring Loong to life</h2><p id="pumpText">Give your tiny companion a few puffs of air.</p><div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div><button id="pump" class="wide">Pump! +1 puff</button>
+<div id="adoptOptions" hidden><label class="label" for="petName">PICK A NAME</label><input class="name" id="petName" placeholder="Loong" maxlength="18" autocomplete="off"><span class="label">CHRISTMAS ACCESSORY</span><div class="options" data-options><button class="secondary" data-outfit="none">Plain</button><button class="secondary" data-outfit="hat">Hat</button><button class="secondary" data-outfit="scarf">Scarf</button><button class="secondary" data-outfit="both">Santa set</button><button class="secondary" data-outfit="earmuffs">Earmuffs</button><button class="secondary" data-outfit="bell">Bell ribbon</button></div><div class="line"></div><button id="adopt" class="wide red">Adopt &amp; go home ▸</button></div>
+</section>
+<section class="panel hidden" id="home">
+<div class="eyebrow">HOME SWEET HOME</div><h2 id="homeName">Loong</h2><p id="mood">Happy to be here!</p>
+<div class="meter"><span>Joy</span><div class="track" role="progressbar" aria-label="Joy" aria-valuemin="0" aria-valuemax="100" id="joyTrack"><div id="joyFill" class="fill"></div></div><span class="value" id="joyValue"></span></div><div class="meter"><span>Snacks</span><div class="track" role="progressbar" aria-label="Snack fullness" aria-valuemin="0" aria-valuemax="100" id="snackTrack"><div id="snackFill" class="fill gold"></div></div><span class="value" id="snackValue"></span></div>
+<div class="bond"><div class="bond-head"><b id="bondLevel">Friendship Lv. 1</b><span id="bondXP">0 / 20 XP</span></div><div class="track"><div class="fill" id="bondFill"></div></div><div class="tiny" id="bondReward" style="margin-top:6px"></div></div><div class="wish" id="wish"><b>Little wish</b><br><span id="wishText"></span></div>
+<div class="actions"><button data-action="pet">♡ Pet</button><button data-action="feed">▦ Cookie</button><button data-action="play">☆ Play</button><button data-action="sleep">☾ Nap</button></div>
+<div class="actions" style="margin-top:9px"><button id="huntOpen" class="red">❄ Snow hunt</button><button id="diyOpen" class="secondary">✎ DIY studio</button></div><button id="roomOpen" class="wide secondary" style="margin-top:9px">⌂ Room studio</button><span class="label">DRESS UP</span><div class="options" data-options><button class="secondary" data-outfit="none">Plain</button><button class="secondary" data-outfit="hat">Hat</button><button class="secondary" data-outfit="scarf">Scarf</button><button class="secondary" data-outfit="both">Santa set</button><button class="secondary" data-outfit="earmuffs">Earmuffs</button><button class="secondary" data-outfit="bell">Bell ribbon</button></div>
+<div class="line"></div><div class="progressline"><span id="collectionCount">COLLECTION 1/8</span><span id="boxCount">0 parcels</span></div><button id="collectionOpen" class="wide secondary">✦ Open collection</button><div class="tiny" id="collectionHint" style="margin:8px 0 12px">Five parcel points earn a surprise parcel.</div><button id="secret" class="wide red">? Mystery parcel</button><p class="tiny" id="hint" style="margin:9px 0 0">See what happens after a few little moments together.</p><div class="tiny" id="saveStatus" style="margin-top:8px">Saved on this device.</div>
+</section>
+</aside></div>
+<footer class="foot"><span>Pocket Loong · v0.5 · Handmade for Secret Coding Santa<br>User-supplied pixel designs; unofficial festive tribute.</span><button id="reset">Start over</button></footer>
+</main>
+<div id="card" class="overlay" hidden><section class="letter" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div class="star">✦</div><h2 id="cardTitle">Merry Christmas!</h2><p>Dear Chen Simou,</p><p>May your days be filled with warm little moments, good code, and unexpected joys. Your pocket-sized friend will always be here to welcome you home.</p><p class="signature">With a tiny bit of Christmas magic,<br>Your Secret Santa</p><button id="closeCard" class="wide red">Back to my Loong</button></section></div>
+<div class="overlay" id="collection" hidden><section class="collection-box" role="dialog" aria-modal="true" aria-labelledby="collectionTitle"><div class="collection-head"><h2 id="collectionTitle">Little Loong collection</h2><button id="collectionClose" class="secondary" aria-label="Close collection">✕</button></div><p id="collectionIntro">Your starter and seven collectible slots. The pixel drawings were supplied for this fan gift; optional personal sprites may replace them. No duplicates!</p><div class="collection-grid"><button class="skin-tile" id="tile-wuling" data-skin="wuling" aria-label="武陵绿泡"><canvas width="72" height="72" id="preview-wuling" aria-hidden="true"></canvas><span>武陵绿泡</span><small id="lock-wuling">With you</small></button><button class="skin-tile" id="tile-sprout" data-skin="sprout" aria-label="重岳"><canvas width="72" height="72" id="preview-sprout" aria-hidden="true"></canvas><span>重岳</span><small id="lock-sprout">Locked</small></button><button class="skin-tile" id="tile-harvest" data-skin="harvest" aria-label="黍"><canvas width="72" height="72" id="preview-harvest" aria-hidden="true"></canvas><span>黍</span><small id="lock-harvest">Locked</small></button><button class="skin-tile" id="tile-moon" data-skin="moon" aria-label="令"><canvas width="72" height="72" id="preview-moon" aria-hidden="true"></canvas><span>令</span><small id="lock-moon">Locked</small></button><button class="skin-tile" id="tile-ink" data-skin="ink" aria-label="夕"><canvas width="72" height="72" id="preview-ink" aria-hidden="true"></canvas><span>夕</span><small id="lock-ink">Locked</small></button><button class="skin-tile" id="tile-ember" data-skin="ember" aria-label="年"><canvas width="72" height="72" id="preview-ember" aria-hidden="true"></canvas><span>年</span><small id="lock-ember">Locked</small></button><button class="skin-tile" id="tile-frost" data-skin="frost" aria-label="余"><canvas width="72" height="72" id="preview-frost" aria-hidden="true"></canvas><span>余</span><small id="lock-frost">Locked</small></button><button class="skin-tile" id="tile-peak" data-skin="peak" aria-label="望"><canvas width="72" height="72" id="preview-peak" aria-hidden="true"></canvas><span>望</span><small id="lock-peak">Locked</small></button></div><p id="collectionResult" role="status" aria-live="polite"></p><details class="source-panel"><summary>Official character references</summary><p>Seven variants confirmed by the official merch team 朝陇山. The links open original posts; images are not bundled.</p><div class="reference-links"><a href="https://www.sina.cn/news/detail/5265830130226969.html" target="_blank" rel="noopener noreferrer">All seven · 一屉小笼泡</a><a href="https://www.sina.cn/news/detail/4966180663329278.html" target="_blank" rel="noopener noreferrer">重岳</a><a href="https://www.sina.cn/news/detail/5267642068768309.html" target="_blank" rel="noopener noreferrer">望</a><a href="https://www.sina.cn/news/detail/5268004457419000.html" target="_blank" rel="noopener noreferrer">令</a><a href="https://www.sina.cn/news/detail/5268366844496766.html" target="_blank" rel="noopener noreferrer">黍</a><a href="https://www.sina.cn/news/detail/5268729233674224.html" target="_blank" rel="noopener noreferrer">年</a><a href="https://www.sina.cn/news/detail/5269091621013871.html" target="_blank" rel="noopener noreferrer">夕</a><a href="https://www.sina.cn/news/detail/5189366295039031.html" target="_blank" rel="noopener noreferrer">余</a></div></details><details class="source-panel" id="assetPanel"><summary>Prepare gift sprites</summary><p>Add images you own or have permission to distribute. Slots remain locked until earned in the game.</p><label for="packSlot">Character slot</label><select id="packSlot"><option value="sprout">重岳</option><option value="peak">望</option><option value="moon">令</option><option value="harvest">黍</option><option value="ember">年</option><option value="ink">夕</option><option value="frost">余</option></select><input type="file" id="packFile" accept="image/png,image/webp,image/jpeg"><label for="packCredit">Artwork credit / source (optional)</label><input type="text" id="packCredit" maxlength="180" placeholder="Artist · source / licence"><button id="packRemove" class="secondary" type="button">Remove selected sprite</button><button id="packExport" class="red" type="button">Export standalone gift</button><p class="tiny" id="packStatus" role="status"></p></details><div class="collection-footer"><button id="unbox" class="red">Unwrap a parcel</button><button id="groupPhoto" class="secondary" hidden>✦ Christmas portrait</button></div></section></div>
+<div class="overlay" id="photo" hidden><section class="photo" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><h2 id="photoTitle">Christmas at home</h2><div class="photo-print"><canvas width="320" height="192" id="portrait" aria-label="Eight little friends gathered together by the Christmas tree"></canvas><div class="photo-caption">Together is our favorite place.</div></div><p>One warm Christmas.<br>May your holidays feel just like home.</p><div class="photo-footer"><button id="photoDownload" class="secondary">Save photo</button><button id="photoClose" class="red">Back to collection</button></div></section></div>
+<div class="overlay" id="roomStudio" hidden><section class="collection-box" role="dialog" aria-modal="true" aria-labelledby="roomTitle"><div class="collection-head"><h2 id="roomTitle">Room studio</h2><button id="roomClose" class="secondary" aria-label="Close room studio">✕</button></div><p>Choose a little home, or make one your own. New rooms unlock with friendship XP.</p><canvas width="320" height="192" id="roomPreview" aria-label="Room preview"></canvas><div id="roomChoices" class="room-choices"><button data-room="cottage" class="secondary">Christmas cottage</button><button data-room="garden" class="secondary">Moonlit garden · Lv. 3</button><button data-room="field" class="secondary">Golden fields · Lv. 5</button><button data-room="lantern" class="secondary">Lantern courtyard · Lv. 7</button><button data-room="snow" class="secondary">Snowy mountain · Lv. 9</button><button data-room="custom" class="secondary">My own room</button></div><div id="roomCustom" hidden><div class="diy-controls"><label>Wall <input id="roomWall" type="color" value="#ccad83"></label><label>Floor <input id="roomFloor" type="color" value="#8f694f"></label><label>Rug <input id="roomRug" type="color" value="#b96759"></label></div><p>Optional photo or artwork: converted to a tiny pixel background and saved on this device.</p><input id="roomFile" type="file" accept="image/png,image/webp,image/jpeg"><button id="roomClear" class="secondary">Remove image</button></div><p id="roomStatus" class="tiny" role="status"></p><button id="roomSave" class="wide red">Save room</button></section></div>
+<div class="overlay" id="diy" hidden><section class="collection-box" role="dialog" aria-modal="true" aria-labelledby="diyTitle"><div class="collection-head"><h2 id="diyTitle">DIY Loong studio</h2><button id="diyClose" class="secondary" aria-label="Close DIY">✕</button></div><p>Start with Wuling, or choose another unlocked companion.</p><label class="label" for="diyBase">BASE COMPANION</label><select id="diyBase" class="name"><option value="wuling">武陵绿泡</option></select><div class="diy-grid"><div class="diy-preview"><div class="diy-compare"><div><canvas id="diyOriginal" width="96" height="96" aria-label="Original unmodified skin"></canvas><small>ORIGINAL</small></div><div><canvas id="diyPreview" width="96" height="96" aria-label="Customized skin preview"></canvas><small>YOUR EDIT</small></div></div><p id="diySkinName">Your little friend</p></div><div class="diy-controls">
+<label for="diyBody">Body color <input type="color" id="diyBody" value="#9fc47d"></label><label for="diyBelly">Face / belly color <input type="color" id="diyBelly" value="#e0e4ac"></label><label for="diyAccent">Accent color <input type="color" id="diyAccent" value="#e3b76d"></label>
+<label for="diyHead">Headpiece <select id="diyHead"><option value="preset">Default crest</option><option value="none">None</option><option value="leaf">Leaf</option><option value="star">Star</option><option value="bow">Bow</option><option value="crown">Crown</option><option value="snow">Snowflake</option><option value="antenna">Tiny antenna</option></select></label>
+<label for="diyTail">Tail tip <select id="diyTail"><option value="preset">Default tip</option><option value="bare">Plain</option><option value="star">Star</option><option value="heart">Heart</option><option value="bell">Bell</option><option value="leaf">Leaf</option><option value="pom">Pom-pom</option><option value="gem">Gem</option></select></label>
+<label for="diyMark">Body mark <select id="diyMark"><option value="preset">Default mark</option><option value="none">None</option><option value="heart">Heart</option><option value="star">Star</option><option value="snow">Snowflake</option><option value="spots">Spots</option><option value="stripes">Stripes</option><option value="flower">Flower</option></select></label>
+<label for="diyHue" id="hueControl" hidden>Sprite hue <input id="diyHue" type="range" min="-180" max="180" step="10" value="0"></label><label for="diyFit">Holiday outfit <select id="diyFit"><option value="none">Plain</option><option value="hat">Santa hat</option><option value="scarf">Scarf</option><option value="both">Santa set</option><option value="earmuffs">Earmuffs</option><option value="bell">Bell ribbon</option></select></label><div id="anchorControls" hidden><label for="anchorPart">Adjust overlay position <select id="anchorPart"><option value="head">Head / hat</option><option value="tail">Tail decoration</option><option value="mark">Body / scarf</option></select></label><label for="anchorX">Horizontal <input id="anchorX" type="range" min="-24" max="24" value="0"></label><label for="anchorY">Vertical <input id="anchorY" type="range" min="-24" max="24" value="0"></label></div></div></div>
+<div style="margin-top:13px;padding:10px;border:1px dashed #b49a68;font-size:11px"><b>Optional personal sprite</b><p style="margin:5px 0">Import a PNG, WebP or JPG you own or have permission to use. Imported art becomes the original skin. Use hue, accent and added accessories; the existing artwork is never erased. Head, tail and belly decorations are overlays.</p><input type="file" id="spriteFile" accept="image/png,image/webp,image/jpeg" style="width:100%;font-size:11px"><div class="diy-buttons" style="margin-top:6px"><button id="spriteRemove" class="secondary" type="button">Remove imported sprite</button></div><div id="spriteStatus" class="tiny" role="status" aria-live="polite"></div></div>
+<div class="diy-buttons"><button id="diyRandom" class="secondary">Surprise me</button><button id="diyReset" class="secondary">Restore original</button><button id="diySave" class="red">Save &amp; wear</button></div><p class="tiny">Each slot keeps its original sprite and custom settings separately. Restore original keeps the imported sprite.</p></section></div>
+<div class="overlay" id="hunt" hidden><section class="collection-box" style="max-width:440px" role="dialog" aria-modal="true" aria-labelledby="huntTitle"><div class="collection-head"><h2 id="huntTitle">Snowflake hunt</h2><button id="huntClose" class="secondary" aria-label="Close snow hunt">✕</button></div><p class="hunt-instructions" id="huntNote">Catch 3 snowflakes for 1 XP (up to 5 base XP). Golden flakes add up to 2 XP, and a new best adds 1 XP. Catch 10 or more for 1 parcel point.</p><div class="hunt-score"><span>TIME <b id="huntTime">15</b>s</span><span>CAUGHT <b id="huntScore">0</b></span><span>BEST <b id="huntBest">0</b></span></div><div class="hunt-live-xp" id="huntLive"><span>Friendship XP this round</span><b id="huntLiveXP">+0 XP</b></div><div class="hunt-board" id="huntBoard"><button class="hunt-cell" id="huntCell0" aria-label="Snowflake tile 1" disabled>·</button><button class="hunt-cell" id="huntCell1" aria-label="Snowflake tile 2" disabled>·</button><button class="hunt-cell" id="huntCell2" aria-label="Snowflake tile 3" disabled>·</button><button class="hunt-cell" id="huntCell3" aria-label="Snowflake tile 4" disabled>·</button><button class="hunt-cell" id="huntCell4" aria-label="Snowflake tile 5" disabled>·</button><button class="hunt-cell" id="huntCell5" aria-label="Snowflake tile 6" disabled>·</button><button class="hunt-cell" id="huntCell6" aria-label="Snowflake tile 7" disabled>·</button><button class="hunt-cell" id="huntCell7" aria-label="Snowflake tile 8" disabled>·</button><button class="hunt-cell" id="huntCell8" aria-label="Snowflake tile 9" disabled>·</button></div><section class="hunt-result" id="huntResult" hidden aria-live="polite"><h3 id="huntResultTitle">Nice catch!</h3><div class="hunt-result-grid"><div>THIS ROUND<b id="huntFinalScore">0</b><span>snowflakes</span></div><div>PERSONAL BEST<b id="huntFinalBest">0</b><span>snowflakes</span></div></div><div class="hunt-rewards"><div><span>Snowflake XP</span><b id="huntBaseXP">+0</b></div><div><span>Golden flake bonus</span><b id="huntGoldXP">+0</b></div><div><span>New record bonus</span><b id="huntRecordXP">+0</b></div><div><span>Total friendship XP</span><b id="huntTotalXP">+0</b></div><div><span>Parcel points</span><b id="huntParcelReward">+0</b></div></div><div class="hunt-level"><b id="huntLevelText">Friendship Lv. 1</b><div class="track"><div class="fill" id="huntLevelFill"></div></div><span id="huntLevelProgress">0 / 20 XP</span></div><p class="hunt-prize" id="huntPrize" hidden></p></section><button class="wide red" id="huntStart">Start hunt</button><p class="no-punish">No cost, no lives to lose. Play again whenever you like.</p></section></div>
+<script>
+"use strict";
+// No downloads, libraries, or network calls. All scenery and sprites are drawn on a tiny canvas.
+const $=id=>document.getElementById(id), canvas=$("world"); let ctx=canvas.getContext("2d");
+ctx.imageSmoothingEnabled=false;
+const KEY="pocket-loong-christmas-buns-v1";
+// Artwork drawing module supplied in chat, integrated without redesigning the sprites.
+const BUN_SPECS = {
+  wuling:  { shell: "#e6f2e2", rim: "#b7d4b8", face: "#dff0d8", horn: "#5ea67a", foot: "#5ea67a", eye: "#274736", expr: "smile",  hornStyle: "bud" },
+  peak:    { shell: "#f6efe0", rim: "#d7cab0", face: "#b8b8b8", horn: "#7f7b78", foot: "#c8b78b", eye: "#3a3a3a", expr: "hetero", hornStyle: "fork" },
+  ink:     { shell: "#f6efe0", rim: "#d7cab0", face: "#55575a", horn: "#b9914c", foot: "#6e6b66", eye: "#242424", expr: "winkRed",hornStyle: "twig" },
+  frost:   { shell: "#f6efe0", rim: "#d7cab0", face: "#c9e2f2", horn: "#6aa4d6", foot: "#7aa6cb", eye: "#6b5b95", expr: "smug",   hornStyle: "horn" },
+  harvest: { shell: "#f6efe0", rim: "#d7cab0", face: "#f7f5ee", horn: "#e5c85c", foot: "#e2c44b", eye: "#3d463c", expr: "calm",   hornStyle: "grad", hornTip: "#5b79c7" },
+  moon:    { shell: "#f6efe0", rim: "#d7cab0", face: "#263b59", horn: "#373c47", foot: "#576170", eye: "#111824", expr: "winkTeal",hornStyle: "horn" },
+  ember:   { shell: "#f6efe0", rim: "#d7cab0", face: "#fbf6f2", horn: "#d93b32", foot: "#cf3b32", eye: "#7b438c", expr: "blep",   hornStyle: "fork" },
+  sprout:  { shell: "#f6efe0", rim: "#d7cab0", face: "#364c49", horn: "#1e7a72", foot: "#385b57", eye: "#d95b26", expr: "stern",  hornStyle: "fork" }
+};
+function drawBunLoong(ctx,id,cx,cy,scale=1,t=0,opts={}){
+  const spec = {...(BUN_SPECS[id] || BUN_SPECS.wuling),...opts.colors};
+  const bob = opts.static ? 0 : Math.round(Math.sin(t * 2.8) * 1.5);
+  const px = (x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+  ctx.save();ctx.translate(Math.round(cx),Math.round(cy+bob));ctx.scale(scale,scale);
+  px(-24,22,48,5,"#19292555");px(-15,17,9,6,spec.foot);px(6,17,9,6,spec.foot);
+  px(-7,-26,14,5,spec.rim);px(-5,-29,10,4,spec.shell);px(-2,-31,4,3,spec.rim);
+  px(-22,-18,44,36,spec.shell);px(-25,-13,50,26,spec.shell);px(-19,-22,38,6,spec.shell);px(-18,15,36,5,spec.rim);
+  const drawHorn=dir=>{
+    const x0=dir*16;
+    if(spec.hornStyle==="fork"){
+      px(x0+(dir>0?0:-8),-22,8,5,spec.horn);px(x0+(dir>0?4:-10),-28,6,7,spec.horn);px(x0+(dir>0?7:-12),-18,5,4,spec.horn);
+    } else if(spec.hornStyle==="twig"){
+      px(x0+(dir>0?0:-7),-21,7,5,spec.horn);px(x0+(dir>0?3:-9),-26,6,6,spec.horn);
+    } else if(spec.hornStyle==="grad"){
+      px(x0+(dir>0?0:-7),-26,7,8,spec.hornTip||spec.horn);px(x0+(dir>0?0:-7),-19,7,5,spec.horn);
+    } else {px(x0+(dir>0?0:-7),-25,7,9,spec.horn);}
+  };
+  drawHorn(-1);drawHorn(1);
+  px(-15,-11,30,22,spec.face);px(-12,-13,24,26,spec.face);
+  const mood=opts.mood||"idle", blink=mood==="idle"&&t>0&&Math.floor(t*10)%53>=51;
+  const lid=id==="moon"?"#91b6cf":id==="ink"?"#e5ae8c":spec.eye;
+  if(mood==="sleep"||blink){
+    for(const x of [-11,4]){px(x,-1,7,2,lid);px(x+1,1,5,1,lid);}
+    px(-2,6,4,2,lid);
+  }else if(mood==="happy"||mood==="bounce"){
+    for(const x of [-11,4]){px(x,-2,2,5,lid);px(x+2,-4,4,2,lid);px(x+6,-2,2,5,lid);}
+    px(-4,5,2,2,lid);px(-2,7,5,2,lid);px(3,5,2,2,lid);
+    px(-14,4,3,2,"#e6a392");px(11,4,3,2,"#e6a392");
+  }else if(mood==="eat"){
+    for(const x of [-11,4]){px(x,-3,7,5,lid);px(x+1,-3,2,2,"#fff6df");}
+    const chew=Math.floor(t*7)%2;px(-3,4,6,chew?5:3,lid);px(-1,6,3,1,"#d18b77");
+  }else if(spec.expr==="hetero"){
+    px(-11,-3,7,6,"#e3b341");px(-10,-2,5,4,"#fff4c2");px(4,-3,7,6,spec.eye);px(-1,6,3,2,spec.eye);
+  } else if(spec.expr==="winkRed"){
+    px(-11,-3,7,6,"#d94336");px(4,-1,7,2,spec.eye);px(-1,5,4,2,"#d8a09a");
+  } else if(spec.expr==="winkTeal"){
+    px(-11,-3,7,6,"#69c7c2");px(4,-1,7,2,"#9ab6e8");px(-1,6,3,2,"#9ab6e8");
+  } else if(spec.expr==="blep"){
+    px(-12,-6,6,2,"#c8463e");px(6,-6,6,2,"#c8463e");px(-11,-3,7,5,spec.eye);px(4,-3,7,5,spec.eye);px(-2,5,4,5,"#e07a78");
+  } else if(spec.expr==="stern"){
+    px(-11,-3,7,5,spec.eye);px(4,-3,7,5,spec.eye);px(-11,-5,7,2,"#d95b26");px(4,-5,7,2,"#d95b26");px(-2,6,4,2,"#1c2625");
+  } else if(spec.expr==="smug"){
+    px(-11,-3,7,5,spec.eye);px(4,-3,7,5,spec.eye);px(-2,5,5,2,"#b5697a");
+  } else {
+    px(-11,-3,7,5,spec.eye);px(4,-3,7,5,spec.eye);px(-1,5,3,2,spec.eye);
+  }
+  if(opts.outfit==="hat"||opts.outfit==="both"){
+    px(-14,-30,28,4,"#fff4dc");px(-10,-37,20,8,"#b95246");px(8,-40,6,6,"#fff4dc");
+  }
+  if(opts.outfit==="scarf"||opts.outfit==="both"){
+    px(-16,13,32,4,"#b95246");px(9,16,6,9,"#b95246");
+  }
+  ctx.restore();
+}
+// Existing game IDs differ from the supplied module IDs. Bind by character name.
+const BUN_ID={wuling:"wuling",sprout:"ink",peak:"peak",moon:"frost",harvest:"harvest",ember:"ember",ink:"sprout",frost:"moon"};
+
+const BUNDLED_SPRITES=/*PACK_START*/{}/*PACK_END*/;
+const BUNDLED_CREDITS=/*CREDIT_START*/{}/*CREDIT_END*/;
+const ORIGINAL_HTML=document.documentElement?.outerHTML?"<!doctype html>\n"+document.documentElement.outerHTML:"";
+// Original seasonal characters; each has its own palette, crest and personality.
+const SKINS={
+ wuling:{name:"Loong",palette:["#3d5041","#6f9b66","#9fc47d","#c1d99a","#e0e4ac","#dfc78d","#e3b76d"],mark:"leaf"},
+ sprout:{name:"Sprout",palette:["#3d5041","#6f9b66","#9fc47d","#c1d99a","#e0e4ac","#dfc78d","#e3b76d"],mark:"leaf"},
+ harvest:{name:"Harvest",palette:["#725542","#b58b4e","#e6b36b","#f9d792","#fff0b5","#98744b","#d99653"],mark:"wheat"},
+ moon:{name:"Moonlight",palette:["#414b73","#777fa6","#a8b5dd","#d2d7ef","#f8ead6","#e9cb92","#d9d6f0"],mark:"moon"},
+ ink:{name:"Inkdrop",palette:["#344d55","#678e91","#a0c7bd","#d1e1c9","#edf0d7","#6e8d90","#87c3bb"],mark:"ink"},
+ ember:{name:"Ember",palette:["#784840","#b9624f","#e48a69","#fbb48b","#ffe0a8","#f3bf74","#dc6651"],mark:"flame"},
+ frost:{name:"Frostbell",palette:["#466275","#85b4c1","#c5e4e4","#e5f5f0","#fff4dd","#8ba3c6","#b6e9e2"],mark:"snow"},
+ peak:{name:"Cloudpeak",palette:["#5a4b65","#9386a2","#bcacc8","#dfd4de","#f1e2d1","#bca28d","#d4bc98"],mark:"peak"}
+};
+const SUI_NAMES={"wuling":"武陵绿泡","sprout": "重岳", "harvest": "黍", "moon": "令", "ink": "夕", "ember": "年", "frost": "余", "peak": "望"};
+const skinKeys=Object.keys(SKINS),fits=["none","hat","scarf","both","earmuffs","bell"];
+const defaults=()=>({stage:"gift",puffs:0,name:"Loong",outfit:"none",joy:25,snacks:35,touches:0,adopted:false,unlocked:false,skin:"wuling",owned:["wuling"],outfits:{wuling:"none"},designs:{},art:{...BUNDLED_SPRITES},credits:{...BUNDLED_CREDITS},xp:0,quest:0,wishes:0,bonus:0,huntBest:0,huntTotal:0,huntRounds:0,snowGlobe:false,rooms:{},roomImage:"",version:5});
+let s=defaults(), storageOK=true, loaded=false;
+try{const raw=localStorage.getItem(KEY)||localStorage.getItem("pocket-loong-christmas-v1");if(raw){const old=JSON.parse(raw);if(old&&typeof old==="object"&&["gift","workshop","home"].includes(old.stage)){s={...s,...old,version:Number(old.version)||4};loaded=true;}}}catch(e){storageOK=false;}
+s.puffs=Math.max(0,Math.min(5,Number(s.puffs)||0));s.joy=Math.max(0,Math.min(100,Number(s.joy)||0));s.snacks=Math.max(0,Math.min(100,Number(s.snacks)||0));s.touches=Math.max(0,Number(s.touches)||0);s.name=typeof s.name==="string"?s.name.slice(0,18):"Loong";if(!fits.includes(s.outfit))s.outfit="none";
+// Migrate V0.1 progress without losing name, accessories or earned parcels.
+s.touches=Math.floor(s.touches);
+if(loaded&&s.version<5){
+ if(s.skin==="sprout")s.skin="wuling";
+ if(Array.isArray(s.owned))s.owned=s.owned.map(id=>id==="sprout"?"wuling":id);
+ for(const k of ["outfits","designs"])if(s[k]?.sprout){s[k].wuling=s[k].sprout;delete s[k].sprout;}
+ if(s.art?.sprout&&Array.isArray(s.owned)&&!s.owned.includes("sprout"))s.owned.push("sprout");
+ s.version=5;
+}
+s.owned=Array.from(new Set(["wuling",...(Array.isArray(s.owned)?s.owned:[])])).filter(id=>skinKeys.includes(id));
+s.skin=s.owned.includes(s.skin)?s.skin:"wuling";
+s.outfits=s.outfits&&typeof s.outfits==="object"?s.outfits:{};
+s.outfits.wuling=s.outfits.wuling==="none"&&s.skin==="wuling"&&s.outfit!=="none"?s.outfit:(fits.includes(s.outfits.wuling)?s.outfits.wuling:s.outfit);
+s.outfit=fits.includes(s.outfits[s.skin])?s.outfits[s.skin]:"none";
+// V0.3 adds endless friendship progress and free, per-character DIY.
+const counts=["xp","quest","wishes","bonus","huntBest","huntTotal","huntRounds"];
+for(const k of counts)s[k]=Math.max(0,Math.floor(Number(s[k])||0));
+if(loaded&&s.xp===0&&s.touches>0)s.xp=s.touches*2;s.snowGlobe=!!s.snowGlobe||s.huntBest>=12;
+s.designs=s.designs&&typeof s.designs==="object"&&!Array.isArray(s.designs)?s.designs:{};
+const ROOM_SPECS={cottage:{name:"Christmas cottage",lv:1,wall:"#ccad83",floor:"#8f694f",rug:"#b96759",sky:"#30475e"},garden:{name:"Moonlit garden",lv:3,wall:"#7a9986",floor:"#4f6c61",rug:"#577982",sky:"#243a56"},field:{name:"Golden fields",lv:5,wall:"#d8bc83",floor:"#8e7650",rug:"#a88b52",sky:"#b6c9ad"},lantern:{name:"Lantern courtyard",lv:7,wall:"#b89080",floor:"#795c58",rug:"#a94e48",sky:"#473854"},snow:{name:"Snowy mountain",lv:9,wall:"#9eb6b8",floor:"#647a83",rug:"#8099a8",sky:"#557c91"},custom:{name:"My own room",lv:1,wall:"#ccad83",floor:"#8f694f",rug:"#b96759",sky:"#30475e"}};
+function cleanRoom(r){const id=ROOM_SPECS[r?.id]&&Math.floor(s.xp/20)+1>=ROOM_SPECS[r.id].lv?r.id:"cottage",p=ROOM_SPECS[id];return {id,wall:/^#[0-9a-f]{6}$/i.test(r?.wall||"")?r.wall:p.wall,floor:/^#[0-9a-f]{6}$/i.test(r?.floor||"")?r.floor:p.floor,rug:/^#[0-9a-f]{6}$/i.test(r?.rug||"")?r.rug:p.rug};}
+s.rooms=s.rooms&&typeof s.rooms==="object"&&!Array.isArray(s.rooms)?s.rooms:{};
+for(const id of Object.keys(s.rooms)){if(!skinKeys.includes(id))delete s.rooms[id];else s.rooms[id]=cleanRoom(s.rooms[id]);}
+if(typeof s.roomImage!=="string"||s.roomImage.length>220000||!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s.roomImage))s.roomImage="";
+function currentRoom(){return s.stage==="home"?cleanRoom(s.rooms[s.skin]):cleanRoom(null);}
+const headChoices=["preset","none","leaf","star","bow","crown","snow","antenna"],tailChoices=["preset","bare","star","heart","bell","leaf","pom","gem"],markChoices=["preset","none","heart","star","snow","spots","stripes","flower"];
+const wishes=[["feed","A little cookie, please!"],["play","Let's bounce together!"],["sleep","Time for a cozy nap."],["pet","Could I have a head pat?"]];
+const hexOk=x=>typeof x==="string"&&/^#[0-9a-f]{6}$/i.test(x);
+function baseDesign(id){const p=SKINS[id].palette,b=BUN_SPECS[BUN_ID[id]];return {body:b?b.shell:p[2],belly:b?b.face:p[4],accent:b?b.horn:p[6],head:"preset",tail:"preset",mark:"preset",hue:0,anchors:{head:{x:0,y:0},tail:{x:0,y:0},mark:{x:0,y:0}}};}
+function cleanDesign(id,d){const a=baseDesign(id);if(!d||typeof d!=="object")return a;for(const key of ["body","belly","accent"])if(hexOk(d[key]))a[key]=d[key];for(const [key,choices] of [["head",headChoices],["tail",tailChoices],["mark",markChoices]])if(choices.includes(d[key]))a[key]=d[key];a.hue=Math.max(-180,Math.min(180,Number(d.hue)||0));for(const part of ["head","tail","mark"])for(const axis of ["x","y"])a.anchors[part][axis]=Math.max(-24,Math.min(24,Math.round(Number(d.anchors?.[part]?.[axis])||0)));return a;}
+for(const id of Object.keys(s.designs)){if(!skinKeys.includes(id))delete s.designs[id];else s.designs[id]=cleanDesign(id,s.designs[id]);}
+s.art=s.art&&typeof s.art==="object"&&!Array.isArray(s.art)?s.art:{};s.credits=s.credits&&typeof s.credits==="object"&&!Array.isArray(s.credits)?s.credits:{};
+const validArt=u=>typeof u==="string"&&u.length<100000&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u);
+for(const id of Object.keys(s.art))if(!skinKeys.includes(id)||!validArt(s.art[id]))delete s.art[id];
+const imageCache=new Map();
+function spriteImage(url){if(!validArt(url))return null;if(!imageCache.has(url)){if(typeof Image==="undefined")return null;const im=new Image();im.onload=()=>{if(!$("collection").hidden)showCollection($("collectionResult").textContent);if(!$("diy").hidden)paintDIY();if(!$("photo").hidden)paintPortrait();};imageCache.set(url,im);im.src=url;}const im=imageCache.get(url);return im.complete&&im.naturalWidth?im:null;}
+const companionName=id=>id==="wuling"?s.name:SUI_NAMES[id];
+const parcelPoints=()=>s.touches+s.bonus;
+function parcelsReady(){return Math.max(0,Math.floor(parcelPoints()/5)-(s.owned.length-1));}
+let draft=null,draftArt=null,importGeneration=0, hunt={active:false,score:0,target:-1,end:0,move:0,gold:0,golden:false},activeCare=0;
+let action="idle", until=0, lastInput=performance.now(), drag=null, offset={x:0,y:0}, particles=[], prev=0, focusBefore=null;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));storageOK=true;}catch(e){storageOK=false;} $("saveStatus").textContent=storageOK?"Saved on this device.":"Storage unavailable — progress lasts this session.";}
+function say(m){$("message").textContent=m;}
+function renderUI(){
+ for(const id of ["gift","workshop","home"])$(id).classList.toggle("hidden",s.stage!==id);
+ $("sceneName").textContent={gift:"01 / THE GIFT",workshop:"02 / THE WORKSHOP",home:"03 / "+ROOM_SPECS[currentRoom().id].name.toUpperCase()}[s.stage];
+ [...$("steps").children].forEach((el,i)=>el.classList.toggle("on",i<s.puffs));
+ $("pump").disabled=s.puffs>=5;$("pump").textContent=s.puffs>=5?"All puffed up! ✓":"Pump! +1 puff";$("pumpText").textContent=s.puffs>=5?"It's alive! Choose a name and an outfit.":"Give your tiny companion a few puffs of air.";
+ $("adoptOptions").hidden=s.puffs<5;
+ document.querySelectorAll("[data-outfit]").forEach(b=>{const on=b.dataset.outfit===s.outfit;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});
+ $("homeName").textContent=companionName(s.skin);$("mood").textContent=action==="sleep"?"Dreaming of snowflakes…":s.joy>=80?"Very happy!": "Glad you're here.";
+ for(const [key,value] of [["joy",s.joy],["snack",s.snacks]]){$(key+"Fill").style.width=value+"%";$(key+"Value").textContent=value+"%";$(key+"Track").setAttribute("aria-valuenow",value);}
+ $("secret").textContent=s.unlocked?"✉ Open Christmas card":"? Mystery parcel";
+ $("bondLevel").textContent="Friendship Lv. "+(Math.floor(s.xp/20)+1);
+ const nextDecor=[[2,"gold lantern"],[3,"moonlit garden + fairy lights"],[5,"golden fields + wall stars"],[7,"lantern courtyard"],[8,"winter wreath"],[9,"snowy mountain"]].find(([lv])=>Math.floor(s.xp/20)+1<lv);
+ $("bondReward").textContent=nextDecor?"Next cottage reward: Lv. "+nextDecor[0]+" · "+nextDecor[1]:"All cottage decorations earned!";
+ $("bondXP").textContent=(s.xp%20)+" / 20 XP";$("bondFill").style.width=(s.xp%20*5)+"%";
+ $("wishText").textContent=wishes[s.quest%wishes.length][1]+" (+5 XP · +1 parcel point)";
+ refreshCollectionStatus();
+ $("hint").textContent=s.unlocked?"A little surprise from Santa.":"Share "+Math.max(0,5-s.touches)+" more little moment"+(5-s.touches===1?"":"s")+" together to unlock.";
+}
+function refreshCollectionStatus(){
+ const ready=s.owned.length<skinKeys.length?parcelsReady():0;
+ $("collectionCount").textContent="COLLECTION "+s.owned.length+"/"+skinKeys.length;
+ $("boxCount").textContent=ready+" parcel"+(ready===1?"":"s");
+ $("collectionOpen").textContent=ready?"✦ Open collection ("+ready+" new!)":"✦ Open collection";
+ $("collectionHint").textContent=s.owned.length===skinKeys.length?"All slots unlocked! Your group portrait awaits.":ready?"A surprise parcel is ready to open.":(5-parcelPoints()%5)+" more parcel points to your next surprise.";
+}
+function burst(x,y,type="star",n=9){if(reduce)return;for(let i=0;i<n;i++)particles.push({x,y,dx:(Math.random()-.5)*38,dy:-15-Math.random()*33,age:0,life:.7+Math.random()*.7,type});}
+function animate(kind,ms=950){action=kind;until=performance.now()+ms;lastInput=performance.now();}
+function interact(kind){if(s.stage!=="home")return;lastInput=performance.now();const name=companionName(s.skin);
+ const before=parcelsReady();let note="";s.xp+=2;
+ if(kind!=="feed")s.snacks=Math.max(Math.min(15,s.snacks),s.snacks-(kind==="play"?6:2));
+ if(kind!=="pet"&&kind!=="play")s.joy=Math.max(Math.min(15,s.joy),s.joy-2);
+ if(kind===wishes[s.quest%wishes.length][0]){s.quest++;s.wishes++;s.bonus++;s.xp+=5;note=" Wish fulfilled! +7 friendship XP, +1 bonus point."; }
+ if(kind==="pet"){s.joy=Math.min(100,s.joy+8);animate("happy");say(name+" leans into your hand. ♡");burst(167,105,"heart",5);}
+ if(kind==="feed"){s.snacks=Math.min(100,s.snacks+15);s.joy=Math.min(100,s.joy+4);animate("eat");say("Crunch, crunch! A cookie well spent.");burst(168,127,"crumb",8);}
+ if(kind==="play"){s.joy=Math.min(100,s.joy+12);animate("bounce",1300);say(name+" bounces like a little balloon!");burst(164,105,"star",12);}
+ if(kind==="sleep"){animate("sleep",10000);s.joy=Math.min(100,s.joy+3);say("Shhh… sweet dreams, "+name+".");}
+ s.touches++;if(parcelsReady()>before&&s.owned.length<skinKeys.length){burst(276,145,"star",12);say("A free surprise parcel is ready! Open your collection.");}if(s.touches>=5&&!s.unlocked){s.unlocked=true;burst(276,145,"star",16);say("A golden parcel appeared under the tree! Your secret card and first collector parcel are ready.");}
+ if(note)say($("message").textContent+note);
+ renderUI();save();
+}
+$("unwrap").onclick=()=>{s.stage="workshop";s.puffs=0;animate("bounce");burst(160,94,"star",18);say("A tiny dragon! Let's give it some air.");renderUI();save();};
+$("pump").onclick=()=>{if(s.puffs>=5)return;s.puffs++;animate("bounce",420);burst(166,119,"star",s.puffs===5?20:5);say(s.puffs===5?"Ta-da! Your little friend is ready.":"Puff "+s.puffs+" / 5 — getting rounder!");renderUI();save();if(s.puffs===5)$("petName").focus();};
+$("adopt").onclick=()=>{if(s.puffs!==5)return;s.name=$("petName").value.trim().slice(0,18)||"Loong";s.adopted=true;s.stage="home";animate("bounce");say("Welcome home, "+s.name+"! This little cottage is all yours.");burst(160,116,"star",20);renderUI();save();};
+document.querySelectorAll("[data-outfit]").forEach(b=>b.onclick=()=>{s.outfit=b.dataset.outfit;s.outfits[s.skin]=s.outfit;animate("happy");say(s.outfit==="none"?"Keeping it simple.":"Looking festive!");renderUI();save();});
+document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>interact(b.dataset.action));
+function withCanvas(id,paint){const old=ctx;ctx=$(id).getContext("2d");try{ctx.imageSmoothingEnabled=false;paint();}finally{ctx=old;}}
+// DIY uses a temporary draft; cancel never changes the saved design.
+let editSkin="wuling";
+function paintDIY(){
+ const d=draft;if(!d)return;
+ function preview(id,design,fit){withCanvas(id,()=>{R(0,0,96,96,"#d8c7a5");for(let y=0;y<96;y+=12)for(let x=0;x<96;x+=12)if((x+y)%24===0)R(x,y,12,12,"#e7d9bb");R(20,79,59,4,"#b6a787");dragon(46,56,draftArt?0.84:1.05,0,"idle",editSkin,fit,design,draftArt);});}
+ preview("diyOriginal",baseDesign(editSkin),"none");preview("diyPreview",d,$("diyFit").value);
+ $("diySkinName").textContent=SUI_NAMES[editSkin]+(draftArt?" · imported skin":editSkin==="wuling"?" · starter":" · supplied pixel skin")+(draftArt&&s.credits[editSkin]?" · "+s.credits[editSkin]:"");
+ $("hueControl").hidden=!draftArt;$("anchorControls").hidden=!draftArt&&!BUN_ID[editSkin];
+ $("diyBody").disabled=$("diyBelly").disabled=!!draftArt;
+ $("spriteStatus").textContent=draftArt?"Original sprite preserved. Color hue and added decorations are reversible.":"Built-in pixel skin. Colors and added decorations are reversible.";
+}
+function loadDIY(d,fit){draft=cleanDesign(editSkin,d);for(const [key,id] of [["body","diyBody"],["belly","diyBelly"],["accent","diyAccent"],["head","diyHead"],["tail","diyTail"],["mark","diyMark"]])$(id).value=d[key];$("diyFit").value=fit;$("diyHue").value=d.hue||0;loadAnchors();paintDIY();}
+function selectDIY(id){editSkin=s.owned.includes(id)?id:"wuling";$("diyBase").value=editSkin;draftArt=s.art[editSkin]||null;importGeneration++;$("spriteFile").value="";loadDIY(cleanDesign(editSkin,s.designs[editSkin]),s.outfits[editSkin]||"none");}
+$("diyOpen").onclick=()=>{if(s.stage!=="home")return;focusBefore=document.activeElement;$("diy").hidden=false;$("diyBase").innerHTML=s.owned.map(id=>'<option value="'+id+'">'+SUI_NAMES[id]+'</option>').join("");selectDIY("wuling");$("diyClose").focus();};
+$("diyBase").onchange=()=>selectDIY($("diyBase").value);
+function closeDIY(){$("diy").hidden=true;draft=null;draftArt=null;importGeneration++;focusBefore?.focus();}
+$("diyClose").onclick=closeDIY;
+for(const [key,id] of [["body","diyBody"],["belly","diyBelly"],["accent","diyAccent"],["head","diyHead"],["tail","diyTail"],["mark","diyMark"]]){
+ $(id).oninput=()=>{if(!draft)return;draft[key]=$(id).value;paintDIY();};
+ $(id).onchange=$(id).oninput;
+}
+function loadAnchors(){const part=$("anchorPart").value||"head",a=draft?.anchors[part]||{x:0,y:0};$("anchorX").value=a.x;$("anchorY").value=a.y;}
+$("anchorPart").onchange=loadAnchors;
+for(const axis of ["X","Y"])$("anchor"+axis).oninput=()=>{if(!draft)return;const part=$("anchorPart").value||"head";draft.anchors[part][axis.toLowerCase()]=Math.max(-24,Math.min(24,Number($("anchor"+axis).value)||0));paintDIY();};
+$("diyFit").onchange=paintDIY;$("diyHue").oninput=()=>{if(draft){draft.hue=Number($("diyHue").value)||0;paintDIY();}};
+$("diyReset").onclick=()=>{importGeneration++;$("spriteFile").value="";loadDIY(baseDesign(editSkin),"none");};
+$("spriteRemove").onclick=()=>{draftArt=null;importGeneration++;$("spriteFile").value="";paintDIY();};
+$("spriteFile").onchange=async()=>{const f=$("spriteFile").files?.[0];if(!f||!draft)return;const token=++importGeneration;if(!["image/png","image/webp","image/jpeg"].includes(f.type)||f.size>3*1024*1024){$("spriteStatus").textContent="Please choose PNG, WebP or JPG under 3 MB.";return;}let url;
+ try{url=URL.createObjectURL(f);const im=new Image();im.src=url;await im.decode();if(token!==importGeneration||!draft)return;const c=document.createElement("canvas");c.width=c.height=72;const g=c.getContext("2d");g.imageSmoothingEnabled=false;const sc=Math.min(72/im.naturalWidth,72/im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));g.drawImage(im,Math.round((72-w)/2),Math.round((72-h)/2),w,h);const data=c.toDataURL("image/png");if(!validArt(data))throw Error("Sprite too large");const sprite=new Image();sprite.src=data;await sprite.decode();if(token!==importGeneration||!draft)return;imageCache.set(data,sprite);draftArt=data;loadDIY(baseDesign(editSkin),"none");}
+ catch(e){if(token===importGeneration)$("spriteStatus").textContent="Could not open that image. Please select a different file.";}
+ finally{if(url)URL.revokeObjectURL(url);}
+};
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+$("diyRandom").onclick=()=>{importGeneration++;$("spriteFile").value="";const d=baseDesign(editSkin);loadDIY({...d,head:choose(headChoices.slice(2)),tail:choose(tailChoices.slice(2)),mark:choose(markChoices.slice(2)),hue:draftArt?choose([-30,0,30,60,-60]):0},choose(fits));};
+$("diySave").onclick=()=>{if(!draft)return;s.designs[editSkin]=cleanDesign(editSkin,draft);if(draftArt)s.art[editSkin]=draftArt;else delete s.art[editSkin];s.outfit=fits.includes($("diyFit").value)?$("diyFit").value:"none";s.outfits[editSkin]=s.outfit;s.skin=editSkin;animate("happy");say("Just look at your wonderful custom design!");closeDIY();renderUI();save();};
+let roomDraft=null,roomDraftImage="",roomToken=0,roomCache=null,roomCacheURL="";
+function roomPicture(url){if(!url||typeof Image==="undefined")return null;if(url!==roomCacheURL){roomCacheURL=url;roomCache=new Image();roomCache.onload=()=>{if(roomDraft&&!$("roomStudio").hidden)paintRoomStudio();};roomCache.src=url;}return roomCache.complete&&roomCache.naturalWidth?roomCache:null;}
+function paintRoomStudio(){
+ if(!roomDraft)return;
+ for(const b of document.querySelectorAll("#roomChoices button")){const id=b.dataset.room;if(!ROOM_SPECS[id])continue;const locked=Math.floor(s.xp/20)+1<ROOM_SPECS[id].lv;b.disabled=locked;b.classList.toggle("active",id===roomDraft.id);}
+ $("roomCustom").hidden=roomDraft.id!=="custom";$("roomStatus").textContent=ROOM_SPECS[roomDraft.id].name+" · Friendship Lv. "+(Math.floor(s.xp/20)+1);
+ withCanvas("roomPreview",()=>{paintPixelRoom(0,false,roomDraft,roomDraftImage);dragon(160,137,1.26,0,"idle");});
+}
+$("roomOpen").onclick=()=>{if(s.stage!=="home")return;focusBefore=document.activeElement;roomDraft=currentRoom();roomDraftImage=s.roomImage;for(const k of ["Wall","Floor","Rug"])$("room"+k).value=roomDraft[k.toLowerCase()];$("roomStudio").hidden=false;paintRoomStudio();$("roomClose").focus();};
+function closeRoom(){roomToken++;roomDraft=null;$("roomStudio").hidden=true;focusBefore?.focus();}
+$("roomClose").onclick=closeRoom;
+for(const b of document.querySelectorAll("#roomChoices button")){if(!ROOM_SPECS[b.dataset.room])continue;b.onclick=()=>{if(!roomDraft||Math.floor(s.xp/20)+1<ROOM_SPECS[b.dataset.room].lv)return;roomDraft=cleanRoom({id:b.dataset.room});for(const k of ["Wall","Floor","Rug"])$("room"+k).value=roomDraft[k.toLowerCase()];paintRoomStudio();};}
+for(const k of ["Wall","Floor","Rug"])$("room"+k).oninput=()=>{if(roomDraft){roomDraft[k.toLowerCase()]=$("room"+k).value;paintRoomStudio();}};
+$("roomClear").onclick=()=>{roomDraftImage="";$("roomFile").value="";paintRoomStudio();};
+$("roomFile").onchange=async()=>{const f=$("roomFile").files?.[0];if(!f||!roomDraft)return;const token=++roomToken;if(f.size>8*1024*1024||!["image/png","image/jpeg","image/webp"].includes(f.type)){$("roomStatus").textContent="Choose a PNG, JPEG or WebP under 8 MB.";return;}let url;try{url=URL.createObjectURL(f);const im=new Image();im.src=url;await im.decode();if(token!==roomToken||!roomDraft)return;const c=document.createElement("canvas");c.width=160;c.height=96;const g=c.getContext("2d");g.imageSmoothingEnabled=false;const scale=Math.max(160/im.naturalWidth,96/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;g.drawImage(im,(160-w)/2,(96-h)/2,w,h);roomDraftImage=c.toDataURL("image/png");paintRoomStudio();}catch(e){if(token===roomToken)$("roomStatus").textContent="Could not open this image.";}finally{if(url)URL.revokeObjectURL(url);}};
+$("roomSave").onclick=()=>{if(!roomDraft)return;s.rooms[s.skin]=cleanRoom(roomDraft);s.roomImage=roomDraftImage;closeRoom();say("A little home, just for you.");renderUI();save();};
+// A replayable 15-second reaction game. Touch and keyboard friendly.
+// Keep snow hunts rewarding without letting a single round unlock the collection.
+function huntRewards(score,gold,best){
+ const base=Math.min(5,Math.floor(score/3));
+ const goldXP=Math.min(2,gold),recordXP=score>best?1:0;
+ return {base,goldXP,recordXP,xp:base+goldXP+recordXP,points:score>=10?1:0};
+}
+function paintHunt(now){
+ $("huntTime").textContent=hunt.active?Math.max(0,Math.ceil((hunt.end-now)/1000)):(hunt.end?0:15);
+ $("huntScore").textContent=hunt.score;$("huntBest").textContent=s.huntBest;
+ $("huntLiveXP").textContent="+"+huntRewards(hunt.score,hunt.gold,s.huntBest).xp+" XP";
+ for(let i=0;i<9;i++){const b=$("huntCell"+i),lit=hunt.active&&i===hunt.target; b.disabled=!hunt.active;b.classList.toggle("target",lit);b.classList.toggle("golden",lit&&hunt.golden);b.textContent=lit?(hunt.golden?"✦":"❄"):"·";b.setAttribute("aria-label",lit?(hunt.golden?"Golden snowflake, bonus XP":"Catch snowflake"):"Empty tile");}
+}
+function nextSnow(now){const old=hunt.target;hunt.target=(old+1+Math.floor(Math.random()*8))%9;if(hunt.target<0)hunt.target=0;hunt.golden=((hunt.score+1)%5===0);hunt.move=now+(hunt.golden?1050:850);}
+function finishHunt(){
+ if(!hunt.active)return;
+ hunt.active=false;
+ const oldBest=s.huntBest,record=hunt.score>oldBest,{base,goldXP,recordXP,xp,points}=huntRewards(hunt.score,hunt.gold,oldBest),oldLevel=Math.floor(s.xp/20)+1;
+ s.bonus+=points;s.xp+=xp;s.huntBest=Math.max(oldBest,hunt.score);s.huntRounds++;s.huntTotal+=hunt.score;
+ const newLevel=Math.floor(s.xp/20)+1,unlocks=!s.snowGlobe&&s.huntBest>=12;if(unlocks)s.snowGlobe=true;
+ $("huntResultTitle").textContent=record?"✦ NEW PERSONAL BEST!":hunt.score?"Snow much fun!":"The snow is waiting!";
+ $("huntFinalScore").textContent=hunt.score;$("huntFinalBest").textContent=s.huntBest;
+ for(const [id,value] of [["huntBaseXP",base],["huntGoldXP",goldXP],["huntRecordXP",recordXP],["huntTotalXP",xp],["huntParcelReward",points]])$(id).textContent="+"+value;
+ $("huntLevelText").textContent=newLevel>oldLevel?"Level up! Lv. "+oldLevel+" → "+newLevel:"Friendship Lv. "+newLevel;
+ $("huntLevelFill").style.width=(s.xp%20*5)+"%";$("huntLevelProgress").textContent=(s.xp%20)+" / 20 XP to the next level";
+ $("huntPrize").hidden=false;$("huntPrize").textContent=unlocks?"✦ SECRET UNLOCK: A snow globe has appeared on the fireplace mantel. Tap it back at home!":s.snowGlobe?"Your snow globe awaits in the cottage. Total snowflakes collected: "+s.huntTotal+".":"Secret challenge: Catch 12 in one round to discover a tiny winter surprise.";
+ $("huntNote").textContent="Round complete! Rewards have been added to your cottage.";
+ $("huntResult").hidden=false;$("huntBoard").hidden=true;$("huntLive").hidden=true;
+ $("huntStart").disabled=false;$("huntStart").textContent="Play again";paintHunt(performance.now());renderUI();save();
+}
+function resetHuntView(){ $("huntResult").hidden=true;$("huntBoard").hidden=false;$("huntLive").hidden=false;$("huntNote").textContent="Catch 3 snowflakes for 1 XP (up to 5 base XP). Golden flakes add up to 2 XP, and a new best adds 1 XP. Catch 10 or more for 1 parcel point.";}
+$("huntOpen").onclick=()=>{focusBefore=document.activeElement;$("hunt").hidden=false;hunt={active:false,score:0,target:-1,end:0,move:0,gold:0,golden:false};resetHuntView();$("huntStart").disabled=false;$("huntStart").textContent="Start hunt";paintHunt(performance.now());$("huntStart").focus();};
+$("huntStart").onclick=()=>{if(hunt.active)return;const now=performance.now();hunt={active:true,score:0,target:-1,end:now+15000,move:0,gold:0,golden:false};resetHuntView();nextSnow(now);$("huntStart").disabled=true;$("huntNote").textContent="Catch regular ❄ and golden ✦ flakes. 3 catches = 1 base XP. 10 catches = 1 parcel point.";paintHunt(now);$("huntCell"+hunt.target).focus();};
+function catchSnow(i){const now=performance.now();if(!hunt.active)return;if(now>=hunt.end){finishHunt();return;}if(i===hunt.target){hunt.score++;if(hunt.golden)hunt.gold++;nextSnow(now);paintHunt(now);}}
+for(let i=0;i<9;i++)$("huntCell"+i).onclick=()=>catchSnow(i);
+function closeHunt(){finishHunt();$("hunt").hidden=true;focusBefore?.focus();}
+$("huntClose").onclick=closeHunt;
+function showCollection(note=""){
+ if(s.stage!=="home")return;
+ if($("collection").hidden){focusBefore=document.activeElement;$("collection").hidden=false;$("collectionClose").focus();}
+ $("collectionResult").textContent=note;
+ for(const id of skinKeys){
+  const owned=s.owned.includes(id),active=s.skin===id,b=$("tile-"+id);
+  b.disabled=!owned;b.classList.toggle("active",active);b.setAttribute("aria-pressed",active);$("lock-"+id).textContent=!owned?"Locked":active?"With you":"Tap to choose";
+  withCanvas("preview-"+id,()=>{R(0,0,72,72,active?"#e9cc8e":"#e2d6b9");R(16,58,42,3,"#c9b28b");if(owned)dragon(34,43,.82,0,"idle",id,s.outfits[id]||"none");else{parcel(23,28,26,23,owned?"#a17c58":"#a9a38c",owned?"#e7c57b":"#e3d8b6");pixelText("?",36,42,"#fff5df",12);}});
+ }
+ const complete=s.owned.length===skinKeys.length;
+ $("unbox").hidden=complete;$("unbox").disabled=!parcelsReady();$("unbox").textContent=parcelsReady()?"Unwrap a parcel ("+parcelsReady()+")":"Earn parcels by playing";
+ $("groupPhoto").hidden=!complete;packUI();
+}
+// Gift preparation does not unlock or alter collection progress. Only explicitly
+// provided sprites and credit text are exported, not the giver's save data.
+function packedHTML(source,art,credits){
+ const safeArt={},safeCredit={};
+ for(const id of skinKeys){if(validArt(art[id])){safeArt[id]=art[id];if(typeof credits[id]==="string")safeCredit[id]=credits[id].slice(0,180);}}
+ const encode=value=>JSON.stringify(value).replace(/</g,"\\u003c");
+ function patch(start,end,value,input){const a=input.indexOf(start),b=input.indexOf(end,a+start.length);if(a<0||b<0)throw Error("Pack marker missing");return input.slice(0,a+start.length)+encode(value)+input.slice(b);}
+ // Split marker strings so the packer itself never appears to be a target.
+ return patch("/*CREDIT_"+"START*/","/*CREDIT_"+"END*/",safeCredit,patch("/*PACK_"+"START*/","/*PACK_"+"END*/",safeArt,source));
+}
+function packUI(){
+ const id=$("packSlot").value||"sprout";$("packCredit").value=s.credits[id]||"";
+ $("packStatus").textContent=Object.keys(s.art).filter(k=>validArt(s.art[k])).length+" / 7 sprite files added. "+(s.art[id]?"Selected sprite installed.":"Selected slot uses the built-in skin.");
+}
+$("packSlot").onchange=packUI;
+$("packCredit").onchange=()=>{const id=$("packSlot").value||"sprout";s.credits[id]=$("packCredit").value.slice(0,180);save();};
+let packToken=0;
+$("packRemove").onclick=()=>{const id=$("packSlot").value||"sprout";packToken++;delete s.art[id];delete s.credits[id];$("packFile").value="";save();showCollection();};
+$("packFile").onchange=async()=>{
+ const f=$("packFile").files?.[0],id=$("packSlot").value||skinKeys[0];if(!f||!skinKeys.includes(id))return;const token=++packToken;
+ if(f.size>3*1024*1024||!["image/png","image/webp","image/jpeg"].includes(f.type)){$("packStatus").textContent="Choose PNG, WebP or JPG under 3 MB.";return;}
+ let url;try{url=URL.createObjectURL(f);const im=new Image();im.src=url;await im.decode();if(token!==packToken)return;
+ const c=document.createElement("canvas");c.width=c.height=72;const g=c.getContext("2d");g.imageSmoothingEnabled=true;const scale=Math.min(72/im.naturalWidth,72/im.naturalHeight),w=Math.max(1,Math.round(im.naturalWidth*scale)),h=Math.max(1,Math.round(im.naturalHeight*scale));g.drawImage(im,Math.round((72-w)/2),Math.round((72-h)/2),w,h);const data=c.toDataURL("image/png");if(!validArt(data))throw Error("Invalid sprite");
+ s.art[id]=data;save();showCollection();
+ }catch(e){if(token===packToken)$("packStatus").textContent="Could not read this image.";}finally{if(url)URL.revokeObjectURL(url);}
+};
+$("packExport").onclick=()=>{try{
+ const id=$("packSlot").value||"sprout";s.credits[id]=$("packCredit").value.slice(0,180);save();
+ const html=packedHTML(ORIGINAL_HTML,s.art,s.credits),blob=new Blob([html],{type:"text/html;charset=utf-8"});
+ if(blob.size>100000&&!confirm("Your gift is "+Math.round(blob.size/1000)+" KB, above the 100 KB target. Export anyway?"))return;
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Pocket-Loong-Gift.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);$("packStatus").textContent="Gift exported · "+Math.round(blob.size/1000)+" KB. A fresh save starts at the gift box.";
+ }catch(e){$("packStatus").textContent="Export unavailable in this environment.";}};
+function closeCollection(){$("collection").hidden=true;focusBefore?.focus();}
+$("collectionOpen").onclick=()=>showCollection();
+$("collectionClose").onclick=closeCollection;
+for(const id of skinKeys)$("tile-"+id).onclick=()=>{if(!s.owned.includes(id))return;s.skin=id;s.outfit=s.outfits[id]||"none";animate("happy");say(companionName(id)+" is here to keep you company!");renderUI();save();showCollection("Selected: "+SUI_NAMES[id]+".");};
+$("unbox").onclick=()=>{const missing=skinKeys.filter(id=>!s.owned.includes(id));if(!parcelsReady()||!missing.length)return;const id=missing[Math.floor(Math.random()*missing.length)];s.owned.push(id);s.outfits[id]="none";s.skin=id;s.outfit="none";animate("bounce");burst(160,110,"star",20);say("Unlocked: "+SUI_NAMES[id]+"!");renderUI();save();showCollection("✦ You unlocked "+SUI_NAMES[id]+"! "+(s.owned.length===skinKeys.length?"Collection complete!":"No duplicates — every parcel brings a new friend."));};
+// A candid, clustered Christmas scene: no tiny text baked into the photo.
+function paintPortrait(){$("photoTitle").textContent="Christmas at home";withCanvas("portrait",()=>{
+ R(0,0,320,192,"#b89a71");R(0,0,320,114,"#d9b68b");for(let x=0;x<320;x+=32){R(x,0,1,114,"#caab82");R(x+2,0,1,114,"#e8c9a1");}
+ R(0,0,320,7,"#694a37");R(0,8,320,2,"#a67b54");R(0,108,320,7,"#886246");R(0,115,320,77,"#976e51");for(let y=116;y<192;y+=15){R(0,y,320,1,"#71523e");R(0,y+1,320,1,"#c18f65");for(let x=(y%2)*27;x<320;x+=55)R(x,y,1,14,"#76533c");}
+ windowScene(0);
+ // Lanterns, warm garland and a low sofa where the back row sits.
+ for(let x=10;x<310;x+=5){const y=11+Math.round(8*Math.sin(x/320*Math.PI));R(x,y,7,3,"#52704e");if(x%15===10)R(x+2,y+3,3,3,"#f6cf80");}
+ R(221,45,72,5,"#825e44");R(229,34,10,11,"#b5694e");R(231,36,6,7,"#f1c47b");R(270,32,11,13,"#667d65");R(273,36,5,6,"#e7d0a2");
+ poly([[78,139],[267,139],[291,180],[52,180]],"#61473c");poly([[82,142],[263,142],[282,176],[61,176]],"#ae6251");poly([[89,145],[258,145],[273,173],[71,173]],"#deb48c");poly([[97,148],[251,148],[264,170],[80,170]],"#c27b65");
+ tree(0);
+ // Sofa and pillows. Floor positions overlap slightly so the group feels huddled.
+ R(103,88,151,43,"#754b3e");R(108,91,141,37,"#b06b55");R(115,95,62,25,"#cd8e72");R(181,95,61,25,"#cd8e72");R(102,119,153,14,"#84523f");R(106,123,145,8,"#d09b77");R(107,132,8,9,"#674637");R(241,132,8,9,"#674637");
+ R(103,105,21,19,"#d4b37a");R(238,104,18,20,"#6c8570");R(107,109,13,11,"#ebcd91");R(241,109,11,10,"#8f9d7d");
+ const poses=[
+  [103,113,.73,"idle",-.08],[149,110,.73,"happy",0],[195,110,.73,"sleep",.04],[240,115,.73,"idle",.08],
+  [90,150,.78,"happy",-.12],[133,154,.87,"idle",.04],[184,153,.88,"happy",-.05],[232,151,.83,"happy",.08]
+ ];
+ for(let i=0;i<poses.length;i++){const [x,y,scale,mood,tilt]=poses[i];R(x-16,y+18*scale,32,3,"#684b4050");ctx.save();ctx.translate(x,y);ctx.rotate(tilt);dragon(0,0,scale,0,mood,skinKeys[i],s.outfits[skinKeys[i]]||"none");ctx.restore();}
+ // Small gifts and shared cookies in foreground.
+ parcel(268,147,24,21,"#ad584b","#e5bd77");parcel(13,154,26,17,"#698974","#e7c984");R(143,173,40,7,"#6c4838");R(146,173,34,4,"#d6a66d");for(const [x,y] of [[152,174],[163,174],[174,174]]){R(x,y,6,3,"#a46d43");R(x+2,y,1,1,"#5c4637");}
+ heart(157,72,"#c76b5b");star(247,67,"#edc77d");star(99,70,"#edc77d");
+ R(0,0,320,2,"#6b4d38");R(0,190,320,2,"#6b4d38");
+ });}
+$("photoDownload").onclick=()=>{const a=document.createElement("a");a.download="Pocket-Loong-Christmas.png";a.href=$("portrait").toDataURL("image/png");a.click();};
+$("groupPhoto").onclick=()=>{if(s.owned.length!==skinKeys.length)return;paintPortrait();$("collection").hidden=true;$("photo").hidden=false;$("photoClose").focus();};
+$("photoClose").onclick=()=>{$("photo").hidden=true;$("collection").hidden=false;showCollection("All eight friends collected!");$("groupPhoto").focus();};
+function openCard(){if(!s.unlocked){say("The parcel is tied shut. Spend a little more time with Loong!");return;}focusBefore=document.activeElement;$("card").hidden=false;$("closeCard").focus();}
+function closeCard(){$("card").hidden=true;focusBefore?.focus();}
+$("secret").onclick=openCard;$("closeCard").onclick=closeCard;document.addEventListener("keydown",e=>{const modal=["hunt","diy","roomStudio","photo","collection","card"].find(id=>!$(id).hidden);if(!modal)return;
+ if(e.key==="Escape"){if(modal==="hunt")closeHunt();else if(modal==="diy")closeDIY();else if(modal==="roomStudio")closeRoom();else if(modal==="photo")$("photoClose").click();else if(modal==="collection")closeCollection();else closeCard();}
+ if(e.key==="Tab"){const items=[...$(modal).querySelectorAll("button:not([disabled]):not([hidden]),input:not([disabled]),select:not([disabled])")];if(!items.length)return;const i=items.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&i===items.length-1){e.preventDefault();items[0].focus();}}});
+$("reset").onclick=()=>{if(!confirm("Start over? This will erase your little companion's saved progress."))return;s=defaults();$("petName").value="";offset={x:0,y:0};action="idle";particles=[];say("A tiny parcel has arrived, just for you.");renderUI();save();};
+// Pixel primitives: integer coordinates and flat colors, no image assets.
+const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));};
+function poly(points,c){ctx.fillStyle=c;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
+function star(x,y,c="#ffe7a3"){R(x-1,y-3,3,7,c);R(x-3,y-1,7,3,c);R(x,y,1,1,"#fff6d9");}
+function heart(x,y,c="#df806f"){R(x-3,y-3,3,2,c);R(x+1,y-3,3,2,c);R(x-4,y-1,9,3,c);R(x-2,y+2,5,2,c);R(x,y+4,1,1,c);}
+function pixelText(t,x,y,c="#fff4d6",sz=7){ctx.fillStyle=c;ctx.font="bold "+sz+"px monospace";ctx.textAlign="center";ctx.fillText(t,x,y);}
+function parcel(x,y,w,h,body="#b65b51",ribbon="#edc47d",lid=true){R(x+2,y+3,w,h,"#47392e");R(x,y,w,h,body);R(x+2,y+2,w-4,3,"#ffffff20");R(x+Math.floor(w/2)-2,y,4,h,ribbon);if(lid){R(x-1,y-2,w+2,4,body);R(x+Math.floor(w/2)-2,y-2,4,4,ribbon);R(x+w/2-8,y-7,7,4,ribbon);R(x+w/2+1,y-7,7,4,ribbon);R(x+w/2-2,y-5,4,4,"#ffdda0");}}
+const snow=Array.from({length:40},(_,i)=>({x:(i*47+13)%107,y:(i*29)%62,sp:3+i%5,size:i%5===0?2:1}));
+function windowScene(t,theme="cottage"){
+ const sky=ROOM_SPECS[theme]?.sky||ROOM_SPECS.cottage.sky;
+ R(111,15,98,72,"#4b362f");R(115,19,90,64,"#263b51");R(117,21,86,60,sky);
+ R(180,25,10,10,"#f5dfa1");R(177,28,16,4,"#f5dfa1");R(185,25,6,5,sky);
+ poly([[117,67],[130,56],[145,60],[161,48],[182,59],[203,54],[203,81],[117,81]],"#54747b");
+ poly([[117,76],[134,65],[149,72],[165,61],[182,72],[203,63],[203,81],[117,81]],"#b9cfcb");
+ if(theme==="field"){R(117,43,86,38,"#a3b685");for(let i=0;i<9;i++){R(117+i*10,56,8,25,"#d9b96e");R(119+i*10,59,2,22,"#ac924d");}}
+ else if(theme==="garden"){R(117,44,86,37,"#314f53");for(let i=0;i<6;i++){R(119+i*15,31,3,50,"#668a73");for(let y=36;y<76;y+=10){R(115+i*15,y,10,3,"#4f765e");}}for(let i=0;i<7;i++)R(122+i*12,65+(i%3)*5,2,2,"#e6d58b");}
+ else if(theme==="lantern"){R(117,46,86,35,"#51454f");for(let i=0;i<4;i++){R(118+i*23,38,20,4,"#763f3b");R(122+i*23,42,12,20,"#b35a4e");R(126+i*23,46,4,12,"#f4c57a");}}
+ else for(const p of snow){const x=117+((p.x+t*2)%86),y=21+((p.y+t*p.sp)%60);R(x,y,p.size,p.size,"#e6efeb");}
+ R(158,19,4,64,"#73513d");R(115,48,90,4,"#73513d");R(108,82,105,5,"#563d32");R(109,81,103,2,"#b68a5d");
+ // curtains, stepped fabric folds
+ poly([[108,13],[136,13],[134,35],[127,58],[119,68],[108,68]],"#9e554d");
+ poly([[184,13],[212,13],[212,68],[200,68],[191,58],[186,35]],"#9e554d");
+ R(112,14,4,48,"#bb695c");R(118,14,3,42,"#bd7763");R(203,14,4,48,"#bb695c");R(197,14,3,42,"#bd7763");R(106,58,25,3,"#e5ba70");R(189,58,25,3,"#e5ba70");R(105,10,110,4,"#79513c");
+}
+function tree(t){
+ R(58,116,10,38,"#60463b");R(52,148,22,5,"#382f2a");
+ const branches=[[[63,35],[41,78],[85,78]],[[63,52],[32,105],[94,105]],[[63,77],[23,132],[103,132]],[[63,100],[17,147],[109,147]]];
+ branches.forEach((p,i)=>{poly(p,"#23483d");poly(p.map(([x,y],j)=>[x+(j===1?5:j===2?-5:0),y+(j? -4:2)]),i%2?"#476e50":"#3a634c");});
+ star(63,34,Math.floor(t*2)%2?"#ffcf69":"#f8e7a5");
+ [[56,63],[71,79],[44,89],[80,106],[51,116],[35,132],[92,137],[71,135]].forEach(([x,y],i)=>{R(x-2,y-2,4,5,i%2?"#e6b76d":"#b65b4f");R(x-1,y-2,1,1,"#fff2b3");});
+ for(let i=0;i<4;i++){let y=78+i*17;for(let j=0;j<13;j++){let x=39+j*4-(i*4);R(x,y+Math.floor(Math.sin(j/12*Math.PI)*8),2,2,"#e5c080");}}
+ parcel(26,142,22,16,"#a85046","#eac27c");parcel(77,148,19,14,"#e1b96c","#ab6051");
+}
+// Small original set pieces match the chosen room while keeping the play area clear.
+function themeDecor(id,t){
+ if(id==="cottage"||id==="custom"){tree(t);return;}
+ if(id==="snow"){
+  R(59,111,9,39,"#604d49");
+  for(let i=0;i<4;i++){const y=38+i*24,w=15+i*9;poly([[63,y],[63-w,y+40],[63+w,y+40]],"#355951");poly([[63,y+1],[63-w+3,y+35],[63+w-3,y+35]],"#739898");poly([[63,y],[63-w+5,y+30],[63+w-5,y+30]],"#d5e4dc");}
+  R(21,150,85,6,"#d5e4dc");parcel(27,144,21,15,"#8dacb0","#e8d5a3");return;
+ }
+ if(id==="garden"){
+  R(25,143,72,11,"#59634f");R(29,141,64,4,"#859478");
+  for(let i=0;i<4;i++){const x=34+i*17,top=36+(i%2)*12;R(x,top,5,107-top,"#416a56");R(x+1,top,2,107-top,"#86a27a");R(x,104,5,39,"#527b64");
+  for(let y=top+9;y<132;y+=16){R(x-3,y,10,3,"#a2b28a");poly([[x,y+3],[x-13,y-3],[x-11,y+4]],"#6d9471");poly([[x+4,y+8],[x+15,y+1],[x+12,y+10]],"#527e66");}}
+  for(let i=0;i<6;i++){const x=24+i*14,y=70+(i*19)%70;if(Math.floor(t*2+i)%3)R(x,y,2,2,"#e5d491");}return;
+ }
+ if(id==="field"){
+  R(22,147,85,7,"#86704d");R(26,142,77,5,"#aa8b56");
+  for(let i=0;i<9;i++){const x=28+i*9,y=73+(i*13)%23;R(x,y+5,2,69-(y-73),"#907a43");for(let j=0;j<4;j++){R(x-4,y+j*5,5,4,"#cfaa5e");R(x+2,y+j*5+2,5,4,"#e7c77c");}R(x,y-4,3,10,"#edce85");}
+  R(34,130,17,14,"#9c764f");R(31,130,23,4,"#c2a063");parcel(79,146,20,15,"#b27d51","#f0d297");return;
+ }
+ // A freestanding wooden lantern rack.
+ R(27,50,74,6,"#6d443b");R(32,55,5,94,"#784a3d");R(90,55,5,94,"#784a3d");R(34,147,60,5,"#63433a");
+ for(let i=0;i<3;i++){const x=43+i*17,y=62+i%2*16;R(x+6,55,2,y-55,"#563a34");R(x,y,14,23,"#783e3a");R(x+2,y+3,10,17,"#c76b53");R(x+4,y+5,6,13,"#e9b56d");R(x+4,y+23,6,5,"#b5684e");}
+ R(44,126,36,17,"#8f634e");R(40,124,44,5,"#c19970");parcel(47,111,10,10,"#ad6453","#e1b879");
+}
+function room(t,work=false,settings=currentRoom(),image=s.roomImage){
+ const id=settings.id,p=ROOM_SPECS[id],wall=id==="custom"?settings.wall:p.wall,floor=id==="custom"?settings.floor:p.floor,rug=id==="custom"?settings.rug:p.rug;
+ const photo=id==="custom"?roomPicture(image):null;if(photo){ctx.imageSmoothingEnabled=false;ctx.drawImage(photo,0,0,320,192);if(s.stage==="home")parcel(273,150,23,16,s.unlocked?"#e2b366":"#8e9d73","#e6d5ba");return;}
+ R(0,0,320,192,floor);R(0,0,320,106,wall);
+ for(let i=0;i<320;i+=32){R(i,0,2,106,blendHex(wall,"#3b443c",.12));R(i+2,0,2,106,blendHex(wall,"#fff3d9",.16));}
+ R(0,0,320,7,"#694a37");R(0,7,320,3,"#ac8055");R(0,99,320,8,"#805b41");R(0,99,320,2,"#dbbb87");
+ R(0,107,320,85,floor);for(let y=109;y<192;y+=17){R(0,y,320,1,"#644a3e");R(0,y+1,320,1,"#bb8a61");for(let x=(y%2)*25;x<320;x+=55){R(x,y,1,17,"#644a3e");}}
+ windowScene(t,id);
+ // hanging greenery and tiny lights
+ for(let x=10;x<310;x+=5){let y=10+Math.round(9*Math.sin(x/320*Math.PI));R(x,y,7,3,"#456643");if(x%15===10)R(x+2,y+3,3,3,"#e6b96b");}
+ // rugs and warm fireplace
+ poly([[105,139],[229,139],[249,181],[84,181]],"#5b463d");poly([[110,142],[224,142],[240,176],[93,176]],rug);poly([[117,146],[217,146],[229,172],[104,172]],"#e0b48a");poly([[122,149],[212,149],[222,169],[111,169]],rug);
+ for(let x=118;x<218;x+=12)R(x,163,4,3,"#efcc98");
+ themeDecor(id,t);
+ R(250,77,56,67,"#6b5140");R(253,80,50,58,"#b27b5d");for(let y=82;y<139;y+=8){R(254,y,48,1,"#885c4a");for(let x=256+(y%3)*6;x<300;x+=15)R(x,y,1,8,"#885c4a");}
+ R(261,107,34,30,"#553e35");R(265,111,26,24,"#372e2c");R(258,137,40,4,"#503e33");R(246,74,64,6,"#513d35");R(249,73,58,2,"#e1b689");R(267,130,20,4,"#85573d");
+ let f=Math.floor(t*5)%3;poly([[270,130],[268,122],[274,117-f],[277,124],[282,114+f],[288,127],[286,132]],"#d97a43");poly([[274,130],[276,123],[279,126],[282,120],[285,131]],"#f5ca72");
+ R(270,84,13,3,"#58784f");R(272,87,2,12,"#a84d46");R(272,96,8,6,"#a84d46");R(293,80,4,10,"#e6c68a");R(294,76,2,4,"#ffe0a1");
+ // side stool and mug
+ R(237,151,20,4,"#5d493b");R(240,155,3,10,"#5d493b");R(251,155,3,10,"#5d493b");R(242,143,8,8,"#ede1af");R(250,145,3,4,"#e7d7a5");R(244,141,4,1,"#bca782");
+ if(work){R(105,135,116,7,"#80583c");R(109,142,108,9,"#593c32");R(113,151,5,15,"#593c32");R(208,151,5,15,"#593c32");R(215,110,8,24,"#c57f53");R(212,106,14,4,"#614a3a");R(213,133,12,3,"#524639");}
+ if(s.stage==="home"){
+  const lv=Math.floor(s.xp/20)+1;
+  if(lv>=2){R(230,49,1,9,"#6c4d37");R(226,57,9,12,"#8d6044");R(228,59,5,8,"#f8d887");R(225,56,11,2,"#694837");R(225,69,11,2,"#694837");}
+  if(lv>=3){for(let i=0;i<10;i++){let x=14+i*32,y=13+Math.round(5*Math.sin(i*1.3));R(x,y,3,4,i%2?"#ebbb76":"#f2e5ab");}}
+  if(lv>=5){star(245,29,"#f5d285");star(268,39,"#e7b669");star(288,22,"#f5d285");}
+  if(lv>=8){poly([[22,17],[34,14],[43,22],[45,33],[36,44],[24,44],[15,35],[14,25]],"#41674a");R(23,24,13,11,"#ccad83");R(28,16,5,4,"#b85f4d");R(17,31,3,3,"#e9c47e");R(39,30,3,3,"#e9c47e");}
+ }
+ if(s.stage==="home"&&s.snowGlobe){R(276,68,16,5,"#5a4b37");R(278,66,12,3,"#bc8c58");R(280,53,8,14,"#e7f0da");R(277,56,14,9,"#b0d2c8");R(279,57,10,8,"#7ca8a5");R(281,55,2,4,"#f4eed4");poly([[284,57],[279,64],[289,64]],"#466a54");R(280,65,9,1,"#f1ead2");if(Math.floor(t*2)%2)star(292,54,"#f5d682");}
+ if(s.stage==="home")parcel(273,150,23,16,s.unlocked?"#e2b366":"#8e9d73",s.unlocked?"#b45b4e":"#e6d5a7");
+}
+let roomBuffer=null;
+function paintPixelRoom(t,work=false,settings=currentRoom(),image=s.roomImage){
+ if(!roomBuffer&&typeof document.createElement==="function"){roomBuffer=document.createElement("canvas");roomBuffer.width=160;roomBuffer.height=96;}
+ if(!roomBuffer){room(t,work,settings,image);return;}
+ const dest=ctx,g=roomBuffer.getContext("2d");if(!g){room(t,work,settings,image);return;}
+ ctx=g;ctx.imageSmoothingEnabled=false;ctx.save();ctx.scale(.5,.5);
+ try{room(t,work,settings,image);}finally{ctx.restore();ctx=dest;}
+ dest.imageSmoothingEnabled=false;dest.drawImage(roomBuffer,0,0,320,192);
+}
+function blendHex(a,b,q){return "#"+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-q)+parseInt(b.slice(i,i+2),16)*q).toString(16).padStart(2,"0")).join("");}
+function winterMuffs(y){poly([[-21,y+6],[-17,y-4],[-9,y-9],[9,y-9],[17,y-4],[21,y+6],[17,y+6],[13,y-1],[7,y-5],[-7,y-5],[-13,y-1],[-17,y+6]],"#a25148");for(const x of [-22,17]){R(x,y+3,8,12,"#8a473f");R(x-1,y+5,10,8,"#e4a28a");R(x+1,y+6,6,6,"#fbe3bd");}}
+function winterBell(y){R(-17,y,34,3,"#a94f45");poly([[-11,y+1],[-2,y+5],[-11,y+9]],"#c66250");poly([[11,y+1],[2,y+5],[11,y+9]],"#c66250");R(-3,y+3,6,6,"#e6b36b");R(-5,y+8,10,5,"#c38a42");R(-3,y+8,6,4,"#f3d18c");R(-1,y+13,2,2,"#91633d");}
+function dragon(x,y,scale,t,mood,skin=s.skin,outfit=s.outfit,custom=s.designs[skin],art=s.art[skin]){
+
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(scale,scale);
+ const pic=spriteImage(art),bun=BUN_ID[skin];if(pic||bun){
+ const d=cleanDesign(skin,custom),a=d.accent;
+ if(!reduce&&t>0){
+  const pulse=Math.sin(t*10);
+  if(mood==="bounce"){const squash=.07*Math.cos(t*10);ctx.scale(1+squash,1-squash);}
+  if(mood==="happy"){ctx.rotate(.075*pulse);ctx.scale(1.035,1.035);}
+  if(mood==="eat"){ctx.rotate(.045*pulse);ctx.scale(1+.025*pulse,1-.025*pulse);}
+  if(mood==="sleep"){ctx.translate(0,2);ctx.scale(1+.018*Math.sin(t*2),.95+.018*Math.sin(t*2));}
+ }
+
+ if(d.hue)ctx.filter="hue-rotate("+d.hue+"deg)";
+ if(!pic&&skin==="wuling"){
+  const sway=reduce?0:Math.round(Math.sin(t*3)*2),edge=blendHex(d.accent,"#284639",.5);
+  poly([[19,5],[27,5],[33,1],[36,-6+sway],[33,-13+sway],[27,-14+sway],[25,-10+sway],[30,-8+sway],[29,-2+sway],[19,0]],edge);
+  poly([[22,5],[29,2],[33,-4+sway],[32,-10+sway],[28,-11+sway],[30,-7+sway],[27,2],[22,3]],d.accent);
+  if(d.tail==="preset")R(31,-15+sway,4,5,"#e5c97d");
+ }
+ if(pic)ctx.drawImage(pic,-34,-44,68,68);else drawBunLoong(ctx,bun,0,0,1,t,{static:true,mood,colors:{shell:d.body,face:d.belly,horn:d.accent}});ctx.filter="none";
+ function ornament(kind,x,y){
+  if(kind==="star"||kind==="snow")star(x,y,a);
+  else if(kind==="heart")heart(x,y,a);
+  else if(kind==="bell"){R(x-4,y-4,8,6,a);R(x-5,y+2,10,2,a);R(x-1,y+4,2,2,a);}
+  else if(kind==="leaf")poly([[x-5,y+4],[x-4,y-3],[x+6,y-5],[x+5,y+1]],a);
+  else if(kind==="bow"){poly([[x-8,y-5],[x,y],[x-8,y+5]],a);poly([[x+8,y-5],[x,y],[x+8,y+5]],a);R(x-2,y-2,4,4,"#fff2d1");}
+  else if(kind==="crown")poly([[x-8,y-5],[x-3,y],[x,y-7],[x+3,y],[x+8,y-5],[x+6,y+5],[x-6,y+5]],a);
+  else if(kind==="gem")poly([[x,y-6],[x+5,y],[x,y+6],[x-5,y]],a);
+  else if(kind==="pom"||kind==="antenna"){R(x-4,y-4,8,8,a);R(x-2,y-6,4,12,a);}
+  else if(kind==="spots"){R(x-5,y-3,3,3,a);R(x+2,y,3,3,a);}
+  else if(kind==="stripes"){R(x-5,y-4,2,8,a);R(x+1,y-4,2,8,a);}
+  else if(kind==="flower"){R(x-5,y-1,10,3,a);R(x-1,y-5,3,10,a);R(x-1,y-1,3,3,"#fff2d1");}
+ }
+ const h=d.anchors.head,ta=d.anchors.tail,m=d.anchors.mark;
+ // The supplied pixel sprites have a low face and a small body; keep overlays away from the eyes.
+ ornament(d.head,h.x,-32+h.y);
+ ornament(d.tail,skin==="wuling"?33+ta.x:23+ta.x,skin==="wuling"?-11+ta.y:14+ta.y);
+ ornament(d.mark,18+m.x,9+m.y);
+ ctx.save();ctx.translate(h.x,h.y);
+ if(outfit==="hat"||outfit==="both"){
+  R(-17,-31,34,5,"#e5d5b5");R(-15,-31,30,2,"#fff3dc");
+  R(-13,-35,26,4,"#883d38");R(-10,-41,20,6,"#bd5a4c");R(-5,-44,15,3,"#c56c59");R(9,-41,5,4,"#c56c59");R(12,-44,6,6,"#fff3dc");
+ }
+ if(outfit==="earmuffs"){
+  R(-21,-27,3,8,"#935049");R(-18,-30,36,3,"#a95a51");R(18,-27,3,8,"#935049");
+  for(const x of [-27,20]){R(x,-19,7,13,"#77403b");R(x+1,-17,5,9,"#e1a68a");R(x+2,-15,3,5,"#fff0c9");}
+ }
+ ctx.restore();ctx.save();
+ if(outfit==="scarf"||outfit==="both"){
+  R(-20,14,40,4,"#893f38");R(-18,14,36,3,"#bd6251");R(13,17,6,9,"#aa5148");R(14,18,4,6,"#d47c64");R(14,24,2,2,"#eccb95");
+ }
+ if(outfit==="bell"){
+  R(-19,14,38,3,"#a45149");R(-7,15,14,3,"#c26857");
+  R(-5,18,10,5,"#b57c44");R(-3,17,6,5,"#e4b269");R(-2,18,4,2,"#f6d497");R(-1,23,2,2,"#7f593c");
+ }
+ ctx.restore();
+ ctx.restore();return;
+ }
+ // An original softly rounded, mint-green pocket dragon. Curled tail and small horns.
+ let sway=reduce?0:Math.round(Math.sin(t*3)*2);
+ const spec=SKINS[skin]||SKINS.sprout;const d=custom?cleanDesign(skin,custom):null;
+ let [outline,shade,mid,light,belly,horn,accent]=spec.palette;
+ if(d){if(d.body!==mid){mid=d.body;shade=blendHex(mid,"#253d38",.3);outline=blendHex(mid,"#233330",.68);light=blendHex(mid,"#fff8df",.38);}belly=d.belly;accent=d.accent;}
+ const tail=d?.tail||"preset",head=d?.head||"preset",mark=d?.mark||"preset";
+ // tail, deliberately curled and separately moving
+ poly([[16,6],[25,6],[31,3],[35,-5+sway],[34,-12+sway],[27,-14+sway],[24,-10+sway],[29,-8+sway],[29,-4+sway],[24,0],[16,0]],outline);
+ poly([[18,7],[25,4],[30,1],[33,-5+sway],[32,-10+sway],[28,-11+sway],[27,-10+sway],[31,-7+sway],[31,-2+sway],[24,4],[18,5]],shade);
+ if(tail==="preset"){R(32,-14+sway,4,5,accent);R(30,-15+sway,4,3,accent);}
+ if(tail==="preset"&&spec.mark==="moon")star(34,-12+sway,horn);
+ if(tail==="preset"&&spec.mark==="frost"){R(31,-16+sway,6,7,light);R(33,-18+sway,2,11,horn);}
+ if(tail==="preset"&&spec.mark==="ember")poly([[30,-10+sway],[32,-20+sway],[35,-16+sway],[39,-13+sway],[36,-8+sway]],accent);
+ if(tail==="star")star(34,-13+sway,accent);
+ if(tail==="heart")heart(34,-13+sway,accent);
+ if(tail==="bell"){R(30,-18+sway,8,8,accent);R(28,-12+sway,12,3,accent);R(33,-9+sway,3,2,horn);}
+ if(tail==="leaf")poly([[30,-9+sway],[30,-18+sway],[39,-20+sway],[39,-13+sway]],accent);
+ if(tail==="pom"){R(29,-18+sway,10,10,accent);R(31,-20+sway,6,14,accent);R(27,-16+sway,14,6,accent);}
+ if(tail==="gem"){poly([[34,-22+sway],[40,-15+sway],[34,-7+sway],[28,-15+sway]],outline);poly([[34,-20+sway],[38,-15+sway],[34,-9+sway],[30,-15+sway]],accent);}
+ // stepped body silhouette
+ poly([[-20,-15],[-16,-22],[-9,-26],[8,-26],[17,-21],[22,-13],[24,-3],[22,10],[16,17],[8,20],[-9,20],[-19,15],[-23,7],[-24,-6]],outline);
+ poly([[-18,-14],[-14,-20],[-8,-24],[8,-24],[16,-19],[20,-12],[22,-2],[20,9],[14,15],[7,18],[-8,18],[-17,13],[-21,6],[-22,-6]],shade);
+ poly([[-17,-14],[-13,-20],[-7,-23],[8,-23],[15,-18],[19,-11],[20,0],[16,9],[10,13],[-9,13],[-17,9],[-20,2],[-20,-7]],mid);
+ poly([[-13,-15],[-9,-19],[4,-20],[9,-17],[8,-14],[-9,-12]],light);
+ // short feet, warm cream belly
+ R(-16,15,13,7,outline);R(-14,15,9,5,shade);R(7,15,13,7,outline);R(9,15,9,5,shade);
+ poly([[-12,4],[-8,0],[8,0],[13,5],[12,12],[7,16],[-7,16],[-12,12]],belly);
+ R(-20,0,4,8,shade);R(18,0,4,8,shade);
+ // horns: asymmetrical little golden leaf horns, distinct from official mascot
+ poly([[-16,-19],[-19,-25],[-18,-31],[-14,-28],[-10,-22]],outline);
+ poly([[-16,-22],[-17,-28],[-14,-26],[-12,-22]],horn);
+ poly([[9,-23],[12,-31],[16,-30],[17,-24],[14,-20]],outline);
+ poly([[11,-23],[13,-29],[15,-28],[15,-23]],horn);
+ // tiny leaf crest
+ if(head==="preset"&&spec.mark==="leaf"){R(-2,-28,4,5,shade);R(1,-30,3,3,mid);}
+ if(head==="preset"&&spec.mark==="wheat"){R(-2,-36,2,13,horn);for(let i=0;i<3;i++){R(-5,-35+i*4,3,3,accent);R(0,-33+i*4,4,3,horn);}}
+ if(head==="preset"&&spec.mark==="moon"){poly([[-4,-34],[1,-36],[-1,-32],[-1,-29],[2,-27],[5,-28],[3,-24],[-3,-24],[-6,-28]],horn);}
+ if(head==="preset"&&spec.mark==="ink"){poly([[-5,-24],[-3,-35],[1,-32],[4,-36],[7,-26]],outline);R(-2,-31,5,5,light);}
+ if(head==="preset"&&spec.mark==="flame"){poly([[-6,-24],[-4,-35],[0,-30],[4,-38],[8,-26]],accent);poly([[-2,-25],[1,-31],[4,-25]],horn);}
+ if(head==="preset"&&spec.mark==="snow"){star(0,-30,accent);R(-1,-37,3,6,horn);R(-5,-30,11,2,horn);}
+ if(head==="preset"&&spec.mark==="peak"){poly([[-9,-24],[-3,-36],[1,-32],[6,-40],[11,-24]],outline);poly([[-3,-34],[1,-30],[6,-37],[9,-29],[4,-31],[0,-28]],light);}
+ if(head==="leaf"){R(-1,-31,2,8,shade);poly([[-1,-30],[-8,-38],[-9,-31],[0,-25]],accent);poly([[1,-30],[6,-39],[9,-32],[2,-25]],light);}
+ if(head==="star")star(0,-31,accent);
+ if(head==="bow"){poly([[-10,-33],[-2,-29],[-10,-23]],accent);poly([[10,-33],[2,-29],[10,-23]],accent);R(-3,-32,6,6,horn);}
+ if(head==="crown"){poly([[-11,-36],[-5,-31],[0,-38],[5,-31],[11,-36],[8,-25],[-8,-25]],accent);R(-7,-28,14,2,horn);}
+ if(head==="snow"){star(0,-31,accent);R(-1,-37,3,12,accent);R(-6,-32,13,2,accent);}
+ if(head==="antenna"){R(-2,-35,4,10,shade);R(-5,-40,10,7,accent);}
+ const closed=mood==="sleep"||(!reduce&&Math.floor(t*2.1)%13===12),happy=mood==="happy"||mood==="bounce";
+ if(closed){R(-13,-7,8,2,outline);R(5,-7,8,2,outline);R(-12,-9,2,2,outline);R(10,-9,2,2,outline);}
+ else if(happy){R(-13,-8,2,6,outline);R(-11,-10,5,2,outline);R(-6,-8,2,5,outline);R(4,-8,2,5,outline);R(6,-10,5,2,outline);R(11,-8,2,6,outline);}
+ else if(skin==="wuling"||skin==="sprout"||skin==="peak"){R(-15,-10,11,8,belly);R(5,-10,11,8,belly);R(-9,-9,5,6,outline);R(7,-9,5,6,outline);R(-15,-12,11,3,shade);R(5,-12,11,3,shade);R(-15,-14,5,1,outline);R(11,-14,5,1,outline);R(-8,-8,2,1,light);R(8,-8,2,1,light);}
+ else {R(-14,-12,9,10,"#ebeed0");R(5,-12,9,10,"#ebeed0");R(-11,-11,5,8,outline);R(7,-11,5,8,outline);R(-10,-10,2,2,"#fff8df");R(8,-10,2,2,"#fff8df");R(-14,-14,9,2,"#6d8354");R(5,-14,9,2,"#6d8354");}
+ if(mark==="preset"&&spec.mark==="wheat"){R(-4,8,2,4,horn);R(0,6,2,6,horn);R(4,9,2,3,horn);}
+ if(mark==="preset"&&spec.mark==="moon"){R(-3,6,6,7,accent);R(0,6,3,5,belly);}
+ if(mark==="preset"&&spec.mark==="ink"){R(-5,8,3,3,shade);R(0,5,3,3,shade);R(5,10,2,2,shade);}
+ if(mark==="preset"&&spec.mark==="flame"){poly([[-5,13],[-4,7],[0,10],[3,5],[5,13]],accent);}
+ if(mark==="preset"&&spec.mark==="snow")star(0,9,shade);
+ if(mark==="preset"&&spec.mark==="peak")poly([[-8,13],[-3,7],[0,10],[4,5],[9,13]],shade);
+ if(mark==="heart")heart(0,8,accent);
+ if(mark==="star")star(0,8,accent);
+ if(mark==="snow"){star(0,8,accent);R(-1,2,3,12,accent);R(-6,7,13,2,accent);}
+ if(mark==="spots"){R(-6,4,3,3,accent);R(3,6,4,4,accent);R(-2,11,3,3,accent);}
+ if(mark==="stripes"){R(-9,4,4,9,accent);R(-2,3,4,11,accent);R(5,4,4,9,accent);}
+ if(mark==="flower"){R(-5,7,11,3,accent);R(-1,3,3,11,accent);R(-1,7,3,3,horn);}
+ R(-17,-1,4,2,"#d4957a");R(13,-1,4,2,"#d4957a");R(-16,-4,1,1,"#e0b17d");R(15,-4,1,1,"#e0b17d");
+ if(mood==="eat"){R(-3,-1,6,5,outline);R(-1,1,3,2,"#d18b77");}else if(happy){R(-4,-1,2,3,outline);R(-2,1,5,2,outline);R(3,-1,2,3,outline);}else{R(-3,0,6,2,outline);}
+ if(outfit==="scarf"||outfit==="both"){R(-18,2,36,4,"#8d423e");R(-17,2,34,3,"#c86254");R(16,5,7,14,"#a94e44");R(17,6,5,10,"#d77a62");R(17,16,2,3,"#edc68a");R(20,16,2,3,"#edc68a");}
+ if(outfit==="hat"||outfit==="both"){poly([[-17,-23],[-12,-37],[-5,-43],[6,-43],[15,-35],[19,-24]],"#773c35");poly([[-14,-24],[-10,-36],[-5,-41],[5,-41],[13,-34],[16,-24]],"#b95b50");R(-19,-26,38,6,"#e4d9bb");R(-17,-26,34,2,"#fff1d8");R(10,-43,7,7,"#f7e4c8");}
+ if(outfit==="earmuffs")winterMuffs(-26);if(outfit==="bell")winterBell(2);
+ ctx.restore();
+}
+function draw(now){
+ const t=reduce?0:now/1000,dt=Math.min(.05,(now-prev)/1000||.016);prev=now;
+ if(hunt.active){if(now>=hunt.end)finishHunt();else if(now>=hunt.move){nextSnow(now);paintHunt(now);}else $("huntTime").textContent=Math.ceil((hunt.end-now)/1000);}
+ // Only active, foreground cottage time consumes a little food and joy. No offline punishment.
+ if(s.stage==="home"&&!document.hidden&& $("roomStudio").hidden&&$("hunt").hidden&&$("diy").hidden&&$("collection").hidden&&$("card").hidden&&$("photo").hidden){activeCare+=dt;if(activeCare>=40){activeCare=0;s.joy=Math.max(Math.min(25,s.joy),s.joy-3);s.snacks=Math.max(Math.min(25,s.snacks),s.snacks-4);renderUI();save();}}
+ if(action!=="idle"&&now>until){action="idle";renderUI();}
+ paintPixelRoom(t,s.stage==="workshop");
+ if(s.stage==="gift"){
+   R(126,150,68,8,"#5d493c");parcel(133,99,54,51,"#ac5148","#e7c57b");star(119,97,"#ffdda0");star(195,109,"#ffdda0");pixelText("OPEN ME!",160,87,"#fff4d6",8);
+ }else{
+ const nap=action==="sleep"||(s.stage==="home"&&now-lastInput>35000);
+ let b=reduce||nap?0:Math.round(Math.sin(t*3)*1.4);
+ if(action==="bounce"&&!reduce)b=-Math.round(Math.abs(Math.sin(t*10))*12);
+ const scale=s.stage==="workshop"?(.58+s.puffs*.115):1.26, x=160+offset.x,y=(s.stage==="workshop"?114:137)+b+offset.y;
+ R(x-24*scale,158,48*scale,4,"#714e43");dragon(x,y,scale,t,nap?"sleep":action);
+ if(nap)pixelText("z Z z",x+27,y-34,"#fff0c8",8);
+ if(action==="eat")R(x+30,y+8,8,6,"#c88a56");
+ }
+ particles=particles.filter(p=>p.age<p.life);for(const p of particles){p.age+=dt;p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=35*dt;if(p.type==="heart")heart(p.x,p.y);else if(p.type==="crumb")R(p.x,p.y,2,2,"#e1b16f");else star(p.x,p.y);}
+ requestAnimationFrame(draw);
+}
+function coords(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*320/r.width,y:(e.clientY-r.top)*192/r.height};}
+canvas.addEventListener("pointerdown",e=>{const p=coords(e);lastInput=performance.now();if(s.stage==="gift"&&p.x>120&&p.x<200&&p.y>85){$("unwrap").click();return;}if(s.stage==="workshop"&&s.puffs<5){$("pump").click();return;}if(s.stage==="home"){if(s.snowGlobe&&p.x>=272&&p.x<=298&&p.y>=48&&p.y<=76){burst(284,59,"star",20);say("A tiny snowstorm! Your snow globe remembers every snowflake you caught. ❄");return;}if(p.x>266&&p.y>142){openCard();return;}if(currentRoom().id!=="custom"&&p.x<108&&p.y>30&&p.y<160){burst(p.x,p.y,"star",12);say(currentRoom().id==="cottage"?"The tree twinkles for you!":"A little sparkle in your home!");return;}if(Math.abs(p.x-160-offset.x)<43&&Math.abs(p.y-137-offset.y)<48){drag={x:p.x,y:p.y,ox:offset.x,oy:offset.y,moved:false};canvas.setPointerCapture(e.pointerId);}}});
+canvas.addEventListener("pointermove",e=>{if(!drag)return;const p=coords(e);if(Math.hypot(p.x-drag.x,p.y-drag.y)>5)drag.moved=true;if(drag.moved){offset.x=Math.max(-40,Math.min(45,drag.ox+p.x-drag.x));offset.y=Math.max(-35,Math.min(5,drag.oy+p.y-drag.y));}});
+function endDrag(){if(!drag)return;const moved=drag.moved;drag=null;offset={x:0,y:0};interact(moved?"play":"pet");}
+canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",()=>{drag=null;offset={x:0,y:0};});
+$("petName").value=s.name==="Loong"?"":s.name;renderUI();save();
+if(loaded&&s.stage==="home")say("Welcome home! "+(companionName(s.skin))+" has been waiting for you. ♡");
+else if(loaded&&s.stage==="workshop")say("Your little companion is waiting in the workshop.");
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
