@@ -6,6 +6,8 @@ Made for HKU CSA's 2026–2027 Secret Coding Santa.
 
 ## How to Play
 
+**[🎮 Play Online](https://xinranzhao-christina.github.io/Secret-Coding-Santa/Pocket-Loong-Christmas.html)**
+
 Download `Pocket-Loong-Christmas.html` and open it in your browser.
 
 No installation needed. Your progress is saved locally.
